@@ -1,0 +1,1247 @@
+% !TEX program = pdflatex
+\documentclass[10pt,letterpaper,twocolumn]{article}
+
+% --------------------------------------------------------------------------
+% Engine & Typography Configuration (10pt NewTX / Times Serif + Microtype)
+% Compatible with pdflatex, xelatex, and lualatex
+% --------------------------------------------------------------------------
+\usepackage{iftex}
+\usepackage{amsmath}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp}
+  \usepackage{newtxtext,newtxmath}
+  \usepackage[protrusion=true,expansion=true]{microtype}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Times New Roman}
+  \usepackage[protrusion=true]{microtype}
+\fi
+
+% --------------------------------------------------------------------------
+% Page Layout & Margins (US Letter, 2-Column Scientific Journal Style)
+% --------------------------------------------------------------------------
+\usepackage[
+  letterpaper,
+  top=0.75in,
+  bottom=0.75in,
+  left=0.68in,
+  right=0.68in,
+  columnsep=0.25in,
+  headheight=20pt,
+  headsep=0.2in,
+  footskip=0.35in
+]{geometry}
+
+% --------------------------------------------------------------------------
+% Line Spacing & Paragraph Formatting
+% --------------------------------------------------------------------------
+\usepackage{setspace}
+\setstretch{1.05}
+\usepackage{indentfirst}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{0pt}
+
+% --------------------------------------------------------------------------
+% Colors, Figures, Tables, Lists, and Hyperlinks
+% --------------------------------------------------------------------------
+\usepackage[table]{xcolor}
+\definecolor{accentnavy}{HTML}{1B365D}
+\definecolor{rulegray}{HTML}{CBD5E1}
+\definecolor{rowtint}{HTML}{F8FAFC}
+\definecolor{profitgreen}{HTML}{DCFCE7}
+\definecolor{linkblue}{HTML}{0F4C81}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{float}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\dblfloatpagefraction}{0.82}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\usepackage{caption}
+\captionsetup{
+  labelfont={bf,color=accentnavy},
+  textfont=normalfont,
+  labelsep=period,
+  font={footnotesize,stretch=1.05},
+  skip=5pt
+}
+\captionsetup[figure]{
+  position=bottom,
+  justification=centering,
+  singlelinecheck=true
+}
+\captionsetup[table]{
+  position=top,
+  justification=centering,
+  singlelinecheck=true
+}
+
+\newcommand{\fignote}[1]{%
+  \par\vspace{3pt}%
+  {\footnotesize\setstretch{1.05}\parbox{\linewidth}{\noindent\textit{Note.} #1}\par}%
+}
+
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=1.4em,
+  label=\textbullet,
+  topsep=2pt,
+  itemsep=1.5pt,
+  parsep=0pt
+}
+\setlist[enumerate]{
+  leftmargin=1.5em,
+  topsep=2pt,
+  itemsep=1.5pt,
+  parsep=0pt
+}
+
+% --------------------------------------------------------------------------
+% Running Headers & Footers
+% --------------------------------------------------------------------------
+\usepackage{fancyhdr}
+
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \fancyfoot[C]{\footnotesize\textcolor{black!70}{\thepage}}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\fancypagestyle{mainmatter}{%
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize\itshape\textcolor{black!70}{Plant Design for the Production of B10 Biodiesel from Microalgae}}
+  \fancyhead[R]{\footnotesize\textcolor{black!75}{\thepage}}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+}
+
+% --------------------------------------------------------------------------
+% Compact Numbered Section Headings
+% --------------------------------------------------------------------------
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{0.10\textheight}
+
+\setcounter{secnumdepth}{3}
+
+\titleformat{\section}
+  {\normalfont\normalsize\bfseries\color{accentnavy}}
+  {\thesection}{0.55em}{}[\nopagebreak\vspace{1.5pt}{\color{rulegray}\titlerule[0.5pt]}\nopagebreak]
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{5pt plus 1pt}
+
+\titleformat{\subsection}
+  {\normalfont\small\bfseries\color{accentnavy!90!black}}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\small\bfseries\itshape\color{black!85}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{6pt plus 2pt minus 1pt}{2pt plus 1pt}
+
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=accentnavy,
+  citecolor=accentnavy,
+  urlcolor=linkblue,
+  pdfusetitle
+]{hyperref}
+\urlstyle{same}
+
+% Helper environment for hanging-indent APA references
+\newenvironment{apareferences}{%
+  \par\begingroup
+  \footnotesize\setstretch{1.05}\raggedright%
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{3.5pt plus 0.5pt}%
+  \everypar{\hangindent=1.5em\hangafter=1}%
+}{%
+  \par\endgroup
+}
+
+\title{Plant Design for the Production of B10 Biodiesel from Microalgae}
+\author{Jared W. Fleischer}
+\date{September 25, 2020}
+
+\begin{document}
+\pagestyle{mainmatter}
+
+% ==========================================================================
+% FULL-WIDTH TITLE, AUTHOR, AFFILIATION, DATE, ABSTRACT & KEYWORDS
+% ==========================================================================
+\twocolumn[
+\begin{@twocolumnfalse}
+  \begin{center}
+    {\footnotesize\bfseries\scshape\textcolor{accentnavy}{Chemical Engineering Plant Design Technical Report}\par}
+    \vspace{4pt}
+    {\color{accentnavy}\rule{\textwidth}{1.1pt}\par}
+    \vspace{8pt}
+    {\LARGE\bfseries\color{accentnavy} Plant Design for the Production of B10 Biodiesel from Microalgae\par}
+    \vspace{7pt}
+    {\normalsize\bfseries Jared W. Fleischer\par}
+    \vspace{2pt}
+    {\small Kettering University Department of Chemical Engineering $\cdot$ September 25, 2020\par}
+    \vspace{6pt}
+    {\color{rulegray}\rule{\textwidth}{0.5pt}\par}
+  \end{center}
+  \vspace{4pt}
+
+  \noindent{\small\bfseries\color{accentnavy} Abstract}\par
+  \vspace{2pt}
+  {\small\setstretch{1.05}\noindent This report evaluates the process design, simulation, and techno-economic feasibility of a pilot-scale biorefinery sited in coastal Louisiana producing $10\ \mathrm{million\ gal/yr}$ of nominal B10 biodiesel blend ($1\ \mathrm{million\ gal/yr}$ algal biodiesel blended with petroleum diesel) for the United States military and Coast Guard. In the upstream cultivation and dewatering section, \textit{Chlorella vulgaris} is grown continuously in a $42{,}720\ \mathrm{m^3}$ ($21.11\ \mathrm{acre}$) paddlewheel-agitated open raceway pond supplied with water, urea, and $\mathrm{CO_2}$ (including captured reboiler flue gas), concentrated by $90\ \mathrm{vol}\%$ via aluminum sulfate flocculation across two alternating settling ponds ($18{,}987\ \mathrm{m^3}$ combined; $9.38\ \mathrm{acres}$), and dewatered across $61$ Alfa Laval WHPX513 disc-stack centrifuges to deliver $712.00\ \mathrm{kg/h}$ of low-moisture algal biomass. In the downstream chemical plant—simulated in Aspen Plus V9 using the Non-Random Two-Liquid (NRTL) activity-coefficient model—\textit{n}-hexane extraction separates $86.0\%$ of the algal triglycerides from residual protein and carbohydrate meal ($2.23\ \mathrm{million\ kg/yr}$, dried and sold as animal feed). Following solvent recovery in a 12-stage RadFrac column (\texttt{DIST1}) with feed--effluent heat integration, extracted lipids react with methanol ($6{:}1$ molar ratio) and $\mathrm{NaOH}$ catalyst ($1.1\ \mathrm{wt}\%$) in an adiabatic reactor at $60\,^\circ\mathrm{C}$ ($97.7\%$ conversion) to yield fatty acid methyl esters ($95.2\ \mathrm{wt}\%$ purified biodiesel) and crude glycerol ($414{,}287\ \mathrm{kg/yr}$). Sizing wetted equipment in stainless steel yields a purchased equipment cost of $\$5.200\ \mathrm{million}$, a fixed capital investment of $\$28.829\ \mathrm{million}$, and a total capital investment (TCI) of $\$37.748\ \mathrm{million}$ (or $\$12.748\ \mathrm{million}$ with a $\$25\ \mathrm{million}$ federal public--private partnership grant). At $\$4.00/\mathrm{gal}$ B10 (exempt from federal fuel tax) and $90\%$ annual stream factor ($7{,}884\ \mathrm{h/yr}$), annual revenue of $\$42.368\ \mathrm{million}$ against $\$28.178\ \mathrm{million}$ in total manufacturing and operating expenses generates $\$14.190\ \mathrm{million/yr}$ in pre-tax net profit and $\$230.944\ \mathrm{million}$ in cumulative 20-year after-tax profit under declining-basis MACRS depreciation. Without the grant, the 20-year rate of return (ROR) reaches $511.81\%$ ($25.59\%/\mathrm{yr}$); accepting the $\$25\ \mathrm{million}$ grant in exchange for a $25\%$ federal profit share yields $\$173.208\ \mathrm{million}$ in net private profit and raises the ROR to $1{,}258.73\%$ ($62.94\%/\mathrm{yr}$), far surpassing the $10\%$ minimum hurdle rate and supporting pilot-plant development.\par}
+
+  \vspace{4pt}
+  {\footnotesize\noindent\textbf{\textit{Keywords:}} microalgae biorefinery, \textit{Chlorella vulgaris}, B10 biodiesel, transesterification, \textit{n}-hexane lipid extraction, open raceway pond, Aspen Plus V9, NRTL model, techno-economic analysis\par}
+  \vspace{6pt}
+  {\color{rulegray}\rule{\textwidth}{0.5pt}\par}
+  \vspace{8pt}
+\end{@twocolumnfalse}
+]
+\thispagestyle{firstpage}
+
+% ==========================================================================
+% 1. INTRODUCTION
+% ==========================================================================
+\section{Introduction}
+
+\subsection{Strategic Motivation, Policy Framework, and Site Selection}
+
+Domestic production of renewable liquid transportation fuels is a strategic priority for energy independence, supply-chain resilience, and greenhouse gas mitigation in the United States. Reducing reliance on imported petroleum insulates military and civilian fuel distribution networks from geopolitical disruptions and extreme-weather bottlenecks along refining corridors. Microalgae biorefineries offer a particularly attractive third-generation biofuel pathway because microalgae sequester carbon dioxide ($\mathrm{CO_2}$) photosynthetically during growth, do not compete directly with arable food-crop land, and can reduce life-cycle $\mathrm{CO_2}$ emissions by up to $68\%$--$78\%$ relative to conventional petroleum diesel (Algae Biomass Organization, 2013). Legislative mandates further reinforce domestic biofuel deployment: the Energy Independence and Security Act of 2007 expanded the federal Renewable Fuel Standard (RFS) to require $36\ \mathrm{billion\ gal/yr}$ of renewable transportation fuel by 2022 (Alternative Fuels Data Center, 2020).
+
+Hawaii represents a compelling long-term target market for algal biofuel deployment owing to its geographic isolation, absence of indigenous fossil petroleum reserves, and major naval and Coast Guard operations centered at Pearl Harbor. Constructing a first-of-a-kind biorefinery directly in Hawaii, however, poses substantial logistical and capital barriers due to its distance from mainland chemical supply chains, bulk solvent vendors, and petroleum blending infrastructure. Coastal Louisiana provides an ideal mainland proving ground for a pilot-scale demonstration plant: it offers established Gulf Coast (PADD~3) petroleum refining infrastructure, abundant industrial and marine water access, a warm subtropical climate conducive to year-round outdoor algal cultivation, low industrial electricity tariffs ($\$0.0476/\mathrm{kWh}$), and inexpensive land ($\$2{,}000/\mathrm{acre}$).
+
+This study designs and evaluates a Louisiana pilot-scale microalgae biorefinery scaled to produce at least $1\ \mathrm{million\ gal/yr}$ of algal biodiesel, which is blended at nominally $10\ \mathrm{vol}\%$ with conventional petroleum diesel to supply $10\ \mathrm{million\ gal/yr}$ of B10 fuel for the United States military and Coast Guard. Because of this defense procurement partnership, the project is structured as a public--private venture eligible for a $\$25\ \mathrm{million}$ federal capital grant (expendable within the first three years of construction/operation in exchange for surrendering $25\%$ of cumulative after-tax profits) as well as interest-free federally guaranteed loans. To justify subsequent commercial scale-up and potential deployment in Hawaii, the pilot facility must achieve a minimum cumulative rate of return (ROR) of $10\%$ over a 20-year recovery horizon (with $0\%$ interest accrued on retained cash flows) at a contracted B10 selling price of $\$4.00/\mathrm{gal}$ exempt from federal fuel taxes.
+
+\subsection{Microalgae Strain, Surrogate Composition, and Reaction Chemistry}
+
+Selecting an appropriate microalgal species governs both upstream cultivation productivity and downstream lipid conversion. \textit{Chlorella vulgaris} was selected for the Louisiana facility based on four physiological and economic criteria: (a) halotolerance enabling cultivation in freshwater, brackish water, or diluted seawater; (b) rapid exponential growth, exhibiting steady-state doubling times as short as $2.5$--$3.0\ \mathrm{h}$ under non-limiting light and nutrient supply (Sorokin \& Krauss, 1959); (c) thermal compatibility with ambient Louisiana temperatures; and (d) high intracellular neutral-lipid (triglyceride) accumulation suitable for fatty acid methyl ester (FAME) synthesis.
+
+Although dry \textit{C.~vulgaris} biomass comprises dozens of distinct lipid, protein, and polysaccharide species, process simulation requires mapping each biochemical class onto a representative pure-component surrogate. Following the compositional characterization of Pardo-C\'ardenas et al. (2013), each biochemical fraction in low-moisture ($5.00\ \mathrm{mol}\%$ water) dewatered algae was represented by its most abundant constituent—palmitic acid for free fatty acids, tripalmitolein for triglycerides, and \textsc{l}-lysine for amino acids/proteins—while carbohydrates were represented by cellulose (closely trailing hemicellulose in abundance and well parameterized for solid--liquid phase separation), as summarized in Table~\ref{tab:algae_comp}.
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Representative Surrogate Composition of Dewatered \textit{Chlorella vulgaris} Biomass (\texttt{ALGAEIN})}
+  \label{tab:algae_comp}
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{10pt}
+  \footnotesize
+  \begin{tabular}{@{}llrr@{}}
+    \toprule
+    \textbf{Biochemical Category} & \textbf{Model Surrogate Compound} & \textbf{Mole (\%)} & \textbf{Mass (\%)} \\
+    \midrule
+    Moisture           & Water ($\mathrm{H_2O}$)                              & 5.00  & 0.27 \\
+    Free Fatty Acid    & Palmitic acid ($\mathrm{C_{16}H_{32}O_2}$)           & 1.53  & 1.18 \\
+    Triglyceride       & Tripalmitolein ($\mathrm{C_{51}H_{92}O_6}$)          & 28.47 & 68.74 \\
+    Amino Acid         & \textsc{l}-Lysine ($\mathrm{C_6H_{14}N_2O_2}$)       & 40.04 & 17.64 \\
+    Carbohydrate       & Cellulose ($(\mathrm{C_6H_{10}O_5})_n$ monomer unit) & 24.92 & 12.17 \\
+    \midrule
+    \textbf{Total}     & ---                                                  & \textbf{99.96} & \textbf{100.00} \\
+    \bottomrule
+  \end{tabular}
+  \fignote{Molar percentages follow Pardo-C\'ardenas et al. (2013) and are normalized by Aspen Plus V9 ($99.96\ \mathrm{mol}\%$ raw input sum) to a $712.00\ \mathrm{kg/h}$ ($2.144\ \mathrm{kmol/h}$, $\overline{\mathrm{MW}} = 332.02\ \mathrm{g/mol}$) dewatered biomass feed.}
+\end{table*}
+
+Tripalmitolein—systematically named 2,3-bis[[(\textit{Z})-hexadec-9-enoyl]oxy]propyl (\textit{Z})-hexadec-9-enoate (National Center for Biotechnology Information, 2020)—contains three identical monounsaturated $\mathrm{C_{16:1}}$ ($9Z$) acyl chains esterified to a glycerol backbone (Figure~\ref{fig:tripalmitolein}), simplifying transesterification stoichiometry in Aspen Plus V9 while accounting for $68.74\ \mathrm{wt}\%$ of the dry algal feed.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\columnwidth]{algae_fig01_tripalmitolein.pdf}
+  \caption{Two-Dimensional Skeletal Structure of Tripalmitolein ($\mathrm{C_{51}H_{92}O_6}$)}
+  \label{fig:tripalmitolein}
+  \fignote{Representative algal triglyceride comprising three (\textit{9Z})-hexadec-9-enoyl (palmitoleoyl) chains esterified to glycerol ($\mathrm{MW} = 801.29\ \mathrm{g/mol}$).}
+\end{figure}
+
+During biodiesel synthesis, one mole of triglyceride reacts reversibly with an excess of methanol (typically $6{:}1$ molar methanol-to-oil feed ratio to drive equilibrium forward) in the presence of a homogeneous alkaline catalyst ($\mathrm{NaOH}$) at $60\,^\circ\mathrm{C}$ to yield one mole of glycerol byproduct and three moles of fatty acid methyl esters (Elyamany et al., 2018; Trejo-Z\'arraga et al., 2018), as illustrated in Figure~\ref{fig:transesterification}.
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{algae_fig02_transesterification.pdf}
+  \caption{Catalytic Transesterification of a Triglyceride with Methanol to Glycerol and Biodiesel}
+  \label{fig:transesterification}
+  \fignote{In the Aspen Plus V9 \texttt{RSTOIC} model ($60\,^\circ\mathrm{C}$, $1\ \mathrm{atm}$, $97.7\%$ conversion), $1\ \mathrm{mol}$ tripalmitolein ($\mathrm{MW} = 801.29\ \mathrm{g/mol}$) reacts with $3\ \mathrm{mol}$ methanol to form $1\ \mathrm{mol}$ glycerol and $3\ \mathrm{mol}$ FAME ($\mathrm{MW} = 268.44\ \mathrm{g/mol}$, corresponding stoichiometrically to methyl palmitoleate and tabulated as methyl oleate/biodiesel in stream summaries).}
+\end{figure*}
+
+A second foundational design decision concerns open raceway ponds versus closed photobioreactors for biomass cultivation. Closed photobioreactors offer tighter environmental regulation, lower evaporative water loss, higher $\mathrm{CO_2}$ mass-transfer efficiency, and superior protection against invasive species, but incur prohibitive capital and maintenance expenditures at commercial acreage. Conversely, open paddlewheel raceway ponds exhibit substantial evaporative water loss, atmospheric $\mathrm{CO_2}$ outgassing, susceptibility to parasitic or competing microbial contamination, and exposure to seasonal weather fluctuations (eXtension Farm Energy, 2019). Siting the pilot facility in coastal Louisiana, however, leverages low land costs, abundant water availability, and favorable ambient temperatures whose capital and operating savings outweigh make-up water, supplemental $\mathrm{CO_2}$, and optical contamination-monitoring expenses; consequently, an open raceway pond architecture was selected.
+
+% ==========================================================================
+% 2. PROCESS DESIGN AND MATERIAL BALANCES
+% ==========================================================================
+\section{Process Design and Material Balances}
+
+\subsection{System Overview and Process Flow Diagrams}
+
+For engineering analysis, the biorefinery is divided into two sequential sections operating at a $90\%$ annual stream factor ($7{,}884\ \mathrm{h/yr}$, except pond agitation which runs continuously for $8{,}760\ \mathrm{h/yr}$):
+\begin{enumerate}
+  \item \textbf{Part 1 (Upstream Cultivation and Dewatering, Pre-Aspen):} Hand-calculated open-pond algal growth, aluminum sulfate flocculation/settling, and disc-stack centrifugation producing $712.00\ \mathrm{kg/h}$ of dewatered algae (Figure~\ref{fig:upstream_bfd}).
+  \item \textbf{Part 2 (Downstream Lipid Extraction, Transesterification, and Blending, Aspen Plus V9):} Rigorous steady-state simulation of \textit{n}-hexane extraction, biomass drying, solvent distillation, alkaline transesterification, methanol recovery, glycerol decantation, and petroleum diesel blending (Figure~\ref{fig:aspen_pfd}).
+\end{enumerate}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{algae_fig03_upstream_bfd.pdf}
+  \caption{Block Flow Diagram of the Upstream Microalgae Cultivation and Dewatering Process (Part 1)}
+  \label{fig:upstream_bfd}
+  \fignote{Stream numbers \textbf{1}--\textbf{10} correspond to Table~\ref{tab:pre_aspen_mb}. Streams \textbf{5} (aluminum sulfate flocculant) and \textbf{7} (clarified pond supernatant recycle) represent two identical parallel lines servicing Settling Ponds A and B.}
+\end{figure*}
+
+\begin{figure*}[tbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{algae_fig04_aspen_pfd.png}
+  \caption{Aspen Plus V9 Process Flow Diagram of Downstream Biodiesel Production and B10 Blending (Part 2)}
+  \label{fig:aspen_pfd}
+  \fignote{Dewatered algae (\texttt{ALGAEIN}) undergoes \textit{n}-hexane extraction (\texttt{EXTRACT}), meal drying (\texttt{DRYER}; vapor stream labeled \texttt{LIQ} on diagram and \texttt{VAPOR} in simulation tables), feed--bottoms heat exchange (\texttt{HEATX1}), and hexane distillation (\texttt{DIST1}). Recovered oil (\texttt{WARMOIL}) mixes with methanol (\texttt{MEOH}) and catalyst (\texttt{NAOH}) in \texttt{MIX}, passes through startup trim heater \texttt{HEATER} into reactor \texttt{RSTOIC}, exchanges heat in \texttt{HEATX2} ahead of methanol recovery column \texttt{DIST2}, cools to $30\,^\circ\mathrm{C}$ in \texttt{HEATX3}, separates from \texttt{GLYCEROL} in \texttt{DECANT}, and blends with petroleum diesel (\texttt{DSL}) in \texttt{BLENDER} to yield \texttt{DSLFINAL}.}
+\end{figure*}
+
+\subsection{Upstream Cultivation, Flocculation, and Centrifugation Process}
+
+To supply the downstream extraction train with $712.00\ \mathrm{kg/h}$ of dewatered \textit{C.~vulgaris} ($99.73\ \mathrm{wt}\%$ solids, $5.00\ \mathrm{mol}\%$ residual moisture), the upstream raceway pond must sustain a continuous harvest of $3{,}560\ \mathrm{kg/h}$ of wet algal slurry assuming a $5{:}1$ wet-to-dry mass ratio ($80$--$83\ \mathrm{wt}\%$ intracellular/entrained moisture) at a dilute pond suspension concentration of $0.25\ \mathrm{kg/m^3}$ ($14{,}240\ \mathrm{m^3/h}$ volumetric harvest rate; Pattarkine, 2010). Make-up water ($14{,}435.86\ \mathrm{kg/h}$, Stream~2), $\mathrm{CO_2}$ ($1{,}486.21\ \mathrm{kg/h}$, Stream~3), and nitrogenous nutrients modeled as urea ($11.52\ \mathrm{kg/h}$, Stream~1) are fed continuously to a $42{,}720\ \mathrm{m^3}$ raceway pond ($4{,}272\ \mathrm{m} \times 20\ \mathrm{m} \times 0.5\ \mathrm{m}$) scaled linearly from the cultivation benchmarks of Pardo-C\'ardenas et al. (2013).
+
+Harvested slurry (Stream~4) is routed alternately to two identical unagitated settling ponds ($18{,}986.67\ \mathrm{m^3}$ combined volume; $949.33\ \mathrm{m}$ length each) dosed with aluminum sulfate flocculant ($\mathrm{Al_2(SO_4)_3}$, $21.89\ \mathrm{kg/h}$ per pond via Stream~5, or $43.78\ \mathrm{kg/h}$ total). Whereas dissolved air flotation (DAF) tanks would be capital-prohibitive at $14{,}240\ \mathrm{m^3/h}$, chemical flocculation over a $2\ \mathrm{h}$ quiescent residence time removes $90\ \mathrm{vol}\%$ of the free water as clarified recycle supernatant (Stream~7, $1{,}323.52\ \mathrm{kg/h}$ per pond) while one pond fills/drains and the twin pond settles. The concentrated algal underflow ($1{,}424\ \mathrm{m^3/h}$, or $6{,}269.68\ \mathrm{gpm}$; $1{,}049.28\ \mathrm{kg/h}$ net mass basis in Stream~6) feeds a parallel bank of $61$ Alfa Laval WHPX513 self-cleaning disc-stack centrifuges rated at $105\ \mathrm{gpm}$ each (Dolphin Centrifuge, 2020). Centrifugal dewatering recycles clarified centrate ($1{,}192.74\ \mathrm{kg/h}$, Stream~8) to the raceway pond, discharges spent alum-rich sludge ($166.54\ \mathrm{kg/h}$, or $40.78\ \mathrm{gal/h}$, Stream~9) to municipal sewer treatment, and delivers $712.00\ \mathrm{kg/h}$ of dewatered algae (Stream~10) to the Aspen Plus battery limit.
+
+\subsection{Downstream Extraction, Transesterification, and Blending Process}
+
+Downstream processing is sized to produce at least $1\ \mathrm{million\ gal/yr}$ of refined algal biodiesel ($\sim 125\ \mathrm{gal/h}$ at $7{,}884\ \mathrm{h/yr}$), blended with petroleum diesel to generate $\sim 10\ \mathrm{million\ gal/yr}$ of B10 fuel. Because the process handles strongly polar, hydrogen-bonding liquid phases (methanol, water, and glycerol) alongside non-polar hydrocarbons (\textit{n}-hexane, triglycerides, and FAME) near atmospheric pressure, the Non-Random Two-Liquid (NRTL) activity-coefficient model was selected throughout Aspen Plus V9 (Trejo-Z\'arraga et al., 2018). Two Wegstein tear-stream solver loops (\texttt{\$OLVER01} on \texttt{HOTOIL} and \texttt{\$OLVER02} on \texttt{HOTDSL}) converge the coupled heat-integration/distillation sequences, while solvent recycle streams (\texttt{SOLV} and \texttt{RECYCLE}) were left open-loop in Aspen Plus to prevent mass-recycle convergence instabilities; net fresh make-up rates are obtained directly by subtracting recovered recycle flows from block feed rates.
+
+Dewatered algae (\texttt{ALGAEIN}, $712.00\ \mathrm{kg/h}$ at $298.15\ \mathrm{K}$) contacts \textit{n}-hexane (\texttt{HEXANEIN}, $14{,}250.00\ \mathrm{kg/h}$ at $341.00\ \mathrm{K}$) in solid--liquid extractor \texttt{EXTRACT}, solubilizing $86.0\%$ of the tripalmitolein ($420.88\ \mathrm{kg/h}$) and $70.0\%$ of the palmitic acid ($5.89\ \mathrm{kg/h}$) while rejecting $100\%$ of the lysine and cellulose along with $14.0\%$ unextracted tripalmitolein ($68.52\ \mathrm{kg/h}$) into \texttt{WETSTOCK}. Tray dryer \texttt{DRYER} vaporizes residual moisture ($1.93\ \mathrm{kg/h}$) and entrained hexane ($14.25\ \mathrm{kg/h}$) via overhead vapor stream \texttt{VAPOR} (labeled \texttt{LIQ} on the Aspen icon), producing $283.30\ \mathrm{kg/h}$ of dry protein/carbohydrate animal-feed coproduct (\texttt{DRYSTOCK}). Meanwhile, lipid--hexane extract (\texttt{SOLVOIL1}, $14{,}662.52\ \mathrm{kg/h}$) preheats from $339.50\ \mathrm{K}$ to $341.84\ \mathrm{K}$ in countercurrent exchanger \texttt{HEATX1} against hot column bottoms before entering stage~6 of 12-stage RadFrac column \texttt{DIST1} (reflux ratio $R = 3.0$, boilup ratio $= 681.13$). \texttt{DIST1} recovers $14{,}230.00\ \mathrm{kg/h}$ ($99.96\%$) of overhead \textit{n}-hexane (\texttt{SOLV}) at $341.88\ \mathrm{K}$ for recycle to \texttt{EXTRACT}, while hot purified algal oil (\texttt{HOTOIL}, $432.52\ \mathrm{kg/h}$ at $435.26\ \mathrm{K}$, $97.31\ \mathrm{wt}\%$ tripalmitolein) cools across \texttt{HEATX1} to $342.15\ \mathrm{K}$ (\texttt{WARMOIL}).
+
+In \texttt{MIX}, \texttt{WARMOIL} combines with methanol (\texttt{MEOH}, $97.72\ \mathrm{kg/h}$ total at $309.15\ \mathrm{K}$ reflecting blended warm recycle, maintaining a $6{:}1$ molar methanol-to-oil ratio) and alkaline catalyst (\texttt{NAOH}, $4.60\ \mathrm{kg/h}$, $1.1\ \mathrm{wt}\%$ relative to biodiesel), equilibrating to $333.26\ \mathrm{K}$ ($60.11\,^\circ\mathrm{C}$, \texttt{OILMIX}) so that sensible heat balance offsets the heat of mixing and lands directly at the optimal reaction temperature of $60\,^\circ\mathrm{C}$ (Pardo-C\'ardenas et al., 2013; Trejo-Z\'arraga et al., 2018). Upstream of the reactor, \texttt{HEATER} remains at zero duty during steady-state operation ($Q = 0\ \mathrm{kW}$) and fires only following cold shutdowns ($11.58\ \mathrm{kW}$ to heat feed from $25\,^\circ\mathrm{C}$ to $60\,^\circ\mathrm{C}$). Transesterification proceeds in stoichiometric reactor \texttt{RSTOIC} at $333.15\ \mathrm{K}$ ($60.00\,^\circ\mathrm{C}$, rejecting $-2.47\ \mathrm{kW}$ of mild reaction exothermicity to prevent temperature excursion above $65\,^\circ\mathrm{C}$ where methanol vaporization and saponification degrade conversion) to achieve $97.7\%$ single-pass conversion of tripalmitolein.
+
+Reactor effluent (\texttt{DSLSOLV1}, $534.84\ \mathrm{kg/h}$) is preheated from $333.15\ \mathrm{K}$ to $443.53\ \mathrm{K}$ (\texttt{DSLSOLV2}, partially vaporized at $39.4\ \mathrm{mol}\%$ vapor) in integrated exchanger \texttt{HEATX2} against hot column bottoms before feeding stage~6 of 12-stage RadFrac column \texttt{DIST2} ($R = 3.0$, boilup ratio $= 0.68$). \texttt{DIST2} strips unreacted methanol ($47.81\ \mathrm{kg/h}$) and residual carry-over hexane ($5.75\ \mathrm{kg/h}$) overhead into \texttt{RECYCLE} ($53.58\ \mathrm{kg/h}$ at $334.12\ \mathrm{K}$), while bottoms stream \texttt{HOTDSL} ($481.26\ \mathrm{kg/h}$ at $548.40\ \mathrm{K}$) cools first to $399.15\ \mathrm{K}$ (\texttt{WARMDSL}) in \texttt{HEATX2} and then to $302.84\ \mathrm{K}$ ($29.69\,^\circ\mathrm{C}$, \texttt{COOLDSL}) against pressurized cooling water (\texttt{COLDIN}/\texttt{COLDOUT}, $930.00\ \mathrm{kg/h}$ at $5.09\ \mathrm{atm}$) in \texttt{HEATX3}. At $30\,^\circ\mathrm{C}$, immiscible dense glycerol ($47.26\ \mathrm{kg/h}$, \texttt{GLYCEROL}) separates cleanly in liquid--liquid decanter \texttt{DECANT} for sale as a chemical feedstock, leaving $434.00\ \mathrm{kg/h}$ ($125.79\ \mathrm{gal/h}$) of refined algal biodiesel (\texttt{BIODSL}, $95.22\ \mathrm{wt}\%$ FAME). Finally, \texttt{BLENDER} mixes \texttt{BIODSL} with $3{,}480.68\ \mathrm{kg/h}$ ($1{,}133.00\ \mathrm{gal/h}$) of petroleum diesel (\texttt{DSL}) to deliver $3{,}914.68\ \mathrm{kg/h}$ ($1{,}263.11\ \mathrm{gal/h}$) of finished B10 blend (\texttt{DSLFINAL}, $99.47\ \mathrm{wt}\%$ combined hydrocarbon + FAME fuel purity).
+
+\subsection{Startup Inventory and Steady-State Material Balances}
+
+Table~\ref{tab:startup_inv} summarizes both the minimum initial holdup required to charge the cultivation ponds, settlers, and process vessels to steady-state operating levels and the total initial chemical inventory (including one week of reserve storage and $5.00\ \mathrm{kg}$ of abscisic acid biocide contingency; see Section~\ref{sec:capital_inv}).
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Initial Startup Holdup and Total First-Fill Material Inventory}
+  \label{tab:startup_inv}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{7pt}
+  \footnotesize
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    \textbf{Material / Chemical} & \textbf{Vessel/Pond Holdup (kg)} & \textbf{Startup + 1-Wk Reserve (kg)} & \textbf{Initial Cost (\$)} \\
+    \midrule
+    Wet \textit{Chlorella vulgaris} inoculum & 32,040.00     & 32,040.00     & 52,866.00 \\
+    Cultivation \& settling pond water       & 61,706,666.67 & 61,706,666.67 & 202,397.87 \\
+    Methanol ($99\ \mathrm{wt}\%$)           & 97.72         & 8,552.31      & 5,131.38 \\
+    \textit{n}-Hexane solvent                & 14,250.00     & 17,610.00     & 129,257.40 \\
+    Sodium hydroxide ($\mathrm{NaOH}$)       & 4.55          & 768.27        & 384.13 \\
+    Carbon dioxide ($\mathrm{CO_2}$)         & 1,486.21      & 249,683.88    & 4,119.78 \\
+    Urea nutrient ($\mathrm{CO(NH_2)_2}$)    & 11.52         & 1,935.53      & 718.08 \\
+    Aluminum sulfate ($\mathrm{Al_2(SO_4)_3}$) & 43.78       & 7,355.03      & 1,459.36 \\
+    Abscisic acid (pond decontamination)     & ---           & 5.00          & 3,340,000.00 \\
+    \midrule
+    \textbf{Total Initial Material Cost}     & ---           & ---           & \textbf{3,736,334.01} \\
+    \bottomrule
+  \end{tabular}
+  \fignote{Pond water mass corresponds to the combined $42{,}720\ \mathrm{m^3}$ raceway pond and $18{,}986.67\ \mathrm{m^3}$ settling ponds ($61{,}706.67\ \mathrm{m^3}$ at $1{,}000\ \mathrm{kg/m^3}$), priced conservatively at industrial water rates ($\$3.28/1{,}000\ \mathrm{gal}$ equivalent).}
+\end{table*}
+
+Table~\ref{tab:pre_aspen_mb} presents the steady-state mass balance across Streams~1--10 of the upstream cultivation and dewatering section (Part~1). Unfixed $\mathrm{CO_2}$ and evaporated pond water exit directly to the atmosphere across the $21.11\ \mathrm{acre}$ open raceway surface.
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Steady-State Stream Material Balance for Upstream Cultivation and Dewatering (Part 1)}
+  \label{tab:pre_aspen_mb}
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{4.5pt}
+  \scriptsize
+  \begin{tabular}{@{}lrrrrrrrrrr@{}}
+    \toprule
+    \textbf{Component (kg/h)} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5}$^\dagger$ & \textbf{6} & \textbf{7}$^\dagger$ & \textbf{8} & \textbf{9} & \textbf{10} \\
+    \midrule
+    Water ($\mathrm{H_2O}$)                    & 0.00  & 14,435.86 & 0.00     & 2,920.00 & 0.00  & 292.00   & 1,314.00 & 1,180.86 & 131.21 & 1.93 \\
+    Urea ($\mathrm{CO(NH_2)_2}$)               & 11.52 & 0.00      & 0.00     & 2.54     & 0.00  & 0.25     & 1.14     & 0.10     & 0.15   & 0.00 \\
+    Carbon Dioxide ($\mathrm{CO_2}$)           & 0.00  & 0.00      & 1,486.21 & 0.00     & 0.00  & 0.00     & 0.00     & 0.00     & 0.00   & 0.00 \\
+    Algal Biomass                              & 0.00  & 0.00      & 0.00     & 730.00   & 0.00  & 722.00   & 4.00     & 4.77     & 7.16   & 710.07 \\
+    Aluminum Sulfate ($\mathrm{Al_2(SO_4)_3}$) & 0.00  & 0.00      & 0.00     & 0.00     & 21.89 & 35.02    & 4.38     & 7.00     & 28.02  & 0.00 \\
+    \midrule
+    \textbf{Total Mass Flow (kg/h)}            & \textbf{11.52} & \textbf{14,435.86} & \textbf{1,486.21} & \textbf{3,652.54} & \textbf{21.89} & \textbf{1,049.28} & \textbf{1,323.52} & \textbf{1,192.74} & \textbf{166.54} & \textbf{712.00} \\
+    \bottomrule
+  \end{tabular}
+  \fignote{$\dagger$ Streams \textbf{5} and \textbf{7} tabulate flow per individual settling pond across two identical parallel settling ponds (total flocculant feed $= 2 \times 21.89 = 43.78\ \mathrm{kg/h}$; total settling supernatant recycle $= 2 \times 1{,}323.52 = 2{,}647.04\ \mathrm{kg/h}$). Stream \textbf{10} equals \texttt{ALGAEIN} in Part~2.}
+\end{table*}
+
+Tables~\ref{tab:aspen_mb_a}, \ref{tab:aspen_mb_b}, and~\ref{tab:aspen_mb_c} detail the steady-state component mass flows, temperatures, pressures, and volumetric flow rates across all process and utility streams in the Aspen Plus V9 simulation (Part~2).
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Downstream Aspen Plus V9 Stream Material Balance — Part A: Extraction, Drying, and Hexane Recovery}
+  \label{tab:aspen_mb_a}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{4.2pt}
+  \scriptsize
+  \begin{tabular}{@{}lrrrrrrrrr@{}}
+    \toprule
+    \textbf{Component / Property} & \textbf{\texttt{ALGAEIN}} & \textbf{\texttt{HEXANEIN}} & \textbf{\texttt{SOLVOIL1}} & \textbf{\texttt{WETSTOCK}} & \textbf{\texttt{DRYSTOCK}} & \textbf{\texttt{VAPOR}}$^\dagger$ & \textbf{\texttt{SOLVOIL2}} & \textbf{\texttt{SOLV}} & \textbf{\texttt{HOTOIL}} \\
+    \midrule
+    \textit{n}-Hexane (kg/h)       & 0.00   & 14,250.00 & 14,235.75 & 14.25  & 0.00   & 14.25 & 14,235.75 & 14,230.00 & 5.75 \\
+    Methanol (kg/h)                & 0.00   & 0.00      & 0.00      & 0.00   & 0.00   & 0.00  & 0.00      & 0.00      & 0.00 \\
+    Sodium Hydroxide (kg/h)        & 0.00   & 0.00      & 0.00      & 0.00   & 0.00   & 0.00  & 0.00      & 0.00      & 0.00 \\
+    Water (kg/h)                   & 1.93   & 0.00      & 0.00      & 1.93   & 0.00   & 1.93  & 0.00      & 0.00      & 0.00 \\
+    Palmitic Acid (kg/h)           & 8.42   & 0.00      & 5.89      & 2.53   & 2.53   & 0.00  & 5.89      & 0.00      & 5.89 \\
+    \textsc{l}-Lysine (kg/h)       & 125.57 & 0.00      & 0.00      & 125.57 & 125.57 & 0.00  & 0.00      & 0.00      & 0.00 \\
+    Cellulose (kg/h)               & 86.68  & 0.00      & 0.00      & 86.68  & 86.68  & 0.00  & 0.00      & 0.00      & 0.00 \\
+    Tripalmitolein (kg/h)          & 489.40 & 0.00      & 420.88    & 68.52  & 68.52  & 0.00  & 420.88    & 0.00      & 420.88 \\
+    Glycerol (kg/h)                & 0.00   & 0.00      & 0.00      & 0.00   & 0.00   & 0.00  & 0.00      & 0.00      & 0.00 \\
+    Biodiesel / FAME (kg/h)        & 0.00   & 0.00      & 0.00      & 0.00   & 0.00   & 0.00  & 0.00      & 0.00      & 0.00 \\
+    Petroleum Diesel (kg/h)        & 0.00   & 0.00      & 0.00      & 0.00   & 0.00   & 0.00  & 0.00      & 0.00      & 0.00 \\
+    \midrule
+    \textbf{Total Mass Flow (kg/h)} & \textbf{712.00} & \textbf{14,250.00} & \textbf{14,662.52} & \textbf{299.48} & \textbf{283.30} & \textbf{16.18} & \textbf{14,662.52} & \textbf{14,230.00} & \textbf{432.52} \\
+    Volumetric Flow (gal/h)        & 256.87 & 6,111.37  & 6,340.37  & 117.08 & 111.64 & 1,649.77 & 6,364.72 & 6,111.79 & 73.70 \\
+    Temperature (K)                & 298.15 & 341.00    & 339.50    & 339.50 & 339.50 & 339.50 & 341.84   & 341.88    & 435.26 \\
+    Pressure (atm)                 & 1.00   & 1.00      & 1.00      & 1.00   & 1.00   & 1.00   & 1.00     & 1.00      & 1.00 \\
+    \bottomrule
+  \end{tabular}
+  \fignote{$\dagger$ Stream \texttt{VAPOR} ($82.2\ \mathrm{mol}\%$ vapor leaving \texttt{DRYER}) corresponds to stream tag \texttt{LIQ} on the Aspen PFD graphic (Figure~\ref{fig:aspen_pfd}). Open-loop \texttt{HEXANEIN} ($14{,}250.00\ \mathrm{kg/h}$) receives \texttt{SOLV} ($14{,}230.00\ \mathrm{kg/h}$) plus $5.75\ \mathrm{kg/h}$ hexane from \texttt{RECYCLE}, requiring only $14.25\ \mathrm{kg/h}$ net fresh hexane make-up.}
+\end{table*}
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Downstream Aspen Plus V9 Stream Material Balance — Part B: Transesterification and Methanol Recovery}
+  \label{tab:aspen_mb_b}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{4.5pt}
+  \scriptsize
+  \begin{tabular}{@{}lrrrrrrrrr@{}}
+    \toprule
+    \textbf{Component / Property} & \textbf{\texttt{WARMOIL}} & \textbf{\texttt{MEOH}} & \textbf{\texttt{NAOH}} & \textbf{\texttt{OILMIX}}$^\dagger$ & \textbf{\texttt{DSLSOLV1}} & \textbf{\texttt{DSLSOLV2}} & \textbf{\texttt{HOTDSL}} & \textbf{\texttt{WARMDSL}} & \textbf{\texttt{RECYCLE}} \\
+    \midrule
+    \textit{n}-Hexane (kg/h)       & 5.75   & 0.00  & 0.00 & 5.75   & 5.75   & 5.75   & 0.00   & 0.00   & 5.75 \\
+    Methanol (kg/h)                & 0.00   & 97.16 & 0.00 & 97.16  & 47.83  & 47.83  & 0.02   & 0.02   & 47.81 \\
+    Sodium Hydroxide (kg/h)        & 0.00   & 0.00  & 4.60 & 4.60   & 4.60   & 4.60   & 4.60   & 4.60   & 0.00 \\
+    Water (kg/h)                   & 0.00   & 0.55  & 0.00 & 0.55   & 0.55   & 0.55   & 0.53   & 0.53   & 0.02 \\
+    Palmitic Acid (kg/h)           & 5.89   & 0.00  & 0.00 & 5.89   & 5.89   & 5.89   & 5.89   & 5.89   & 0.00 \\
+    \textsc{l}-Lysine (kg/h)       & 0.00   & 0.00  & 0.00 & 0.00   & 0.00   & 0.00   & 0.00   & 0.00   & 0.00 \\
+    Cellulose (kg/h)               & 0.00   & 0.00  & 0.00 & 0.00   & 0.00   & 0.00   & 0.00   & 0.00   & 0.00 \\
+    Tripalmitolein (kg/h)          & 420.88 & 0.00  & 0.00 & 420.88 & 9.68   & 9.68   & 9.68   & 9.68   & 0.00 \\
+    Glycerol (kg/h)                & 0.00   & 0.00  & 0.00 & 0.00   & 47.26  & 47.26  & 47.26  & 47.26  & 0.00 \\
+    Biodiesel / FAME (kg/h)        & 0.00   & 0.00  & 0.00 & 0.00   & 413.27 & 413.27 & 413.27 & 413.27 & 0.00 \\
+    Petroleum Diesel (kg/h)        & 0.00   & 0.00  & 0.00 & 0.00   & 0.00   & 0.00   & 0.00   & 0.00   & 0.00 \\
+    \midrule
+    \textbf{Total Mass Flow (kg/h)} & \textbf{432.52} & \textbf{97.72} & \textbf{4.60} & \textbf{534.84} & \textbf{534.84} & \textbf{534.84} & \textbf{481.26} & \textbf{481.26} & \textbf{53.58} \\
+    Volumetric Flow (gal/h)        & 67.46  & 33.08 & 0.64 & 202.34 & 161.99 & 14,538.33 & 178.55 & 151.73 & 19.18 \\
+    Temperature (K)                & 342.15 & 309.15 & 298.15 & 333.26 & 333.15 & 443.53 & 548.40 & 399.15 & 334.12 \\
+    Pressure (atm)                 & 1.00   & 1.00  & 1.00 & 1.00   & 1.00   & 1.00   & 1.00   & 1.00   & 1.00 \\
+    \bottomrule
+  \end{tabular}
+  \fignote{$\dagger$ Stream \texttt{UNREFOIL} exiting standby trim \texttt{HEATER} ($Q = 0\ \mathrm{kW}$ at steady state) is identical in composition, temperature ($333.26\ \mathrm{K}$), and flow ($534.84\ \mathrm{kg/h}$) to \texttt{OILMIX}. Elevated volumetric flow in \texttt{DSLSOLV2} reflects two-phase flashing ($39.4\ \mathrm{mol}\%$ vapor) across \texttt{HEATX2}.}
+\end{table*}
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Downstream Aspen Plus V9 Stream Material Balance — Part C: Product Cooling, Decantation, and B10 Blending}
+  \label{tab:aspen_mb_c}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{7pt}
+  \scriptsize
+  \begin{tabular}{@{}lrrrrrrr@{}}
+    \toprule
+    \textbf{Component / Property} & \textbf{\texttt{COOLDSL}} & \textbf{\texttt{COLDIN}} & \textbf{\texttt{COLDOUT}} & \textbf{\texttt{BIODSL}} & \textbf{\texttt{GLYCEROL}} & \textbf{\texttt{DSL}} & \textbf{\texttt{DSLFINAL}} \\
+    \midrule
+    \textit{n}-Hexane (kg/h)       & 0.00   & 0.00   & 0.00   & 0.00   & 0.00  & 0.00     & 0.00 \\
+    Methanol (kg/h)                & 0.02   & 0.00   & 0.00   & 0.02   & 0.00  & 0.00     & 0.02 \\
+    Sodium Hydroxide (kg/h)        & 4.60   & 0.00   & 0.00   & 4.60   & 0.00  & 0.00     & 4.60 \\
+    Water (kg/h)                   & 0.53   & 930.00 & 930.00 & 0.53   & 0.00  & 0.00     & 0.53 \\
+    Palmitic Acid (kg/h)           & 5.89   & 0.00   & 0.00   & 5.89   & 0.00  & 0.00     & 5.89 \\
+    \textsc{l}-Lysine (kg/h)       & 0.00   & 0.00   & 0.00   & 0.00   & 0.00  & 0.00     & 0.00 \\
+    Cellulose (kg/h)               & 0.00   & 0.00   & 0.00   & 0.00   & 0.00  & 0.00     & 0.00 \\
+    Tripalmitolein (kg/h)          & 9.68   & 0.00   & 0.00   & 9.68   & 0.00  & 0.00     & 9.68 \\
+    Glycerol (kg/h)                & 47.26  & 0.00   & 0.00   & 0.00   & 47.26 & 0.00     & 0.00 \\
+    Biodiesel / FAME (kg/h)        & 413.27 & 0.00   & 0.00   & 413.27 & 0.00  & 0.00     & 413.27 \\
+    Petroleum Diesel (kg/h)        & 0.00   & 0.00   & 0.00   & 0.00   & 0.00  & 3,480.68 & 3,480.68 \\
+    \midrule
+    \textbf{Total Mass Flow (kg/h)} & \textbf{481.26} & \textbf{930.00} & \textbf{930.00} & \textbf{434.00} & \textbf{47.26} & \textbf{3,480.68} & \textbf{3,914.68} \\
+    Volumetric Flow (gal/h)        & 139.98 & 245.98 & 252.12 & 125.79 & 9.84  & 1,133.00 & 1,263.11 \\
+    Temperature (K)                & 302.84 & 293.15 & 318.15 & 302.84 & 302.84 & 298.15  & 298.67 \\
+    Pressure (atm)                 & 1.00   & 5.09   & 5.09   & 1.00   & 1.00  & 1.00     & 1.00 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Closing the internal solvent recycle loops removes the open-loop tear inflation on hexane and methanol and yields an exact steady-state mass balance of $4{,}258.89\ \mathrm{kg/h}$ across the downstream Aspen Plus section (Table~\ref{tab:overall_mb}, left). Across the global biorefinery boundary (Table~\ref{tab:overall_mb}, right), condensed liquid/solid product and waste streams total $4{,}426.55\ \mathrm{kg/h}$ against $15{,}707.38\ \mathrm{kg/h}$ of total material inputs; the remaining $11{,}280.83\ \mathrm{kg/h}$ represents open-pond water evaporation and unfixed $\mathrm{CO_2}$ outgassing ($\sim 1{,}064.5\ \mathrm{kg/h}$ of the $1{,}486.21\ \mathrm{kg/h}$ $\mathrm{CO_2}$ sparged into the raceway pond, with $\sim 421.7\ \mathrm{kg/h}$ fixed photosynthetically into algal biomass; Pardo-C\'ardenas et al., 2013).
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Closed-Loop Downstream (Aspen Plus) and Global Facility Steady-State Mass Balances}
+  \label{tab:overall_mb}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{7pt}
+  \footnotesize
+  \begin{tabular}{@{}lrr@{\hspace{24pt}}lrr@{}}
+    \toprule
+    \multicolumn{3}{@{}c}{\textbf{Downstream Aspen Process (Recycle Closed)}} & \multicolumn{3}{c@{}}{\textbf{Global Biorefinery Mass Balance}} \\
+    \cmidrule(r{24pt}){1-3}\cmidrule(l){4-6}
+    \textbf{Component} & \textbf{Inlet (kg/h)} & \textbf{Outlet (kg/h)} & \textbf{Component} & \textbf{Inlet (kg/h)} & \textbf{Outlet (kg/h)} \\
+    \midrule
+    \textit{n}-Hexane       & 14.25    & 14.25    & Urea                     & 11.52     & 0.15 \\
+    Methanol                & 49.35    & 0.02     & Carbon Dioxide           & 1,486.21  & Atm.$^\dagger$ \\
+    Sodium Hydroxide        & 4.60     & 4.60     & Aluminum Sulfate         & 28.02     & 28.02 \\
+    Water                   & 2.46     & 2.46     & \textit{n}-Hexane$^\ddagger$ & 20.00 & 20.00 \\
+    Palmitic Acid$^\S$      & 5.89     & 5.89     & Methanol                 & 49.35     & 0.02 \\
+    \textsc{l}-Lysine       & 125.57   & 125.57   & Sodium Hydroxide         & 4.60      & 4.60 \\
+    Cellulose               & 86.68    & 86.68    & Water                    & 10,626.99 & 133.68 + Atm.$^\dagger$ \\
+    Tripalmitolein          & 489.40   & 78.20    & Palmitic Acid            & 0.00      & 8.42 \\
+    Glycerol                & 0.00     & 47.26    & \textsc{l}-Lysine        & 0.00      & 125.57 \\
+    Biodiesel / FAME        & 0.00     & 413.27   & Cellulose                & 0.00      & 86.68 \\
+    Petroleum Diesel        & 3,480.68 & 3,480.68 & Tripalmitolein           & 0.00      & 78.20 \\
+    {}                      & {}       & {}       & Glycerol                 & 0.00      & 47.26 \\
+    {}                      & {}       & {}       & Biodiesel / FAME         & 0.00      & 413.27 \\
+    {}                      & {}       & {}       & Petroleum Diesel         & 3,480.68  & 3,480.68 \\
+    \midrule
+    \textbf{Total}          & \textbf{4,258.89} & \textbf{4,258.89} & \textbf{Total (Condensed)} & \textbf{15,707.38} & \textbf{4,426.55}$^\dagger$ \\
+    \bottomrule
+  \end{tabular}
+  \fignote{$\dagger$ Condensed outlet sum ($4{,}426.55\ \mathrm{kg/h}$) excludes open-pond water evaporation and unfixed $\mathrm{CO_2}$ atmospheric outgassing ($\sim 1{,}064.5\ \mathrm{kg/h}$ $\mathrm{CO_2}$ and $\sim 10{,}216\ \mathrm{kg/h}$ $\mathrm{H_2O}$ vapor/photosynthetic balance). $\ddagger$ Global table reflects \texttt{DIST1}-only hexane make-up ($14{,}250 - 14{,}230 = 20.00\ \mathrm{kg/h}$); recovering $5.75\ \mathrm{kg/h}$ hexane in \texttt{DIST2} \texttt{RECYCLE} reduces net make-up to $14.25\ \mathrm{kg/h}$ (used in manufacturing costs). $\S$ Net extracted palmitic acid ($8.42 - 2.53 = 5.89\ \mathrm{kg/h}$).}
+\end{table*}
+
+% ==========================================================================
+% 3. ENERGY BALANCE AND UTILITY REQUIREMENTS
+% ==========================================================================
+\section{Energy Balance and Utility Requirements}
+
+Plant utility expenditures encompass four services: industrial electricity ($\$0.0476/\mathrm{kWh}$ in Louisiana), cooling water ($\$0.354/\mathrm{GJ}$), natural gas fuel ($\$2.61/\mathrm{Mcf}$), and municipal sewer disposal ($\$9.55/1{,}000\ \mathrm{gal}$).
+
+\subsection{Electrical Power Consumption}
+
+Upstream electrical demand ($1{,}687.43\ \mathrm{kW}$, $\$675{,}133.27/\mathrm{yr}$) was established by scaling the cultivation/harvesting electrical intensity ($7.32\ \mathrm{kWh}$ per $3.09\ \mathrm{kg}$ dry algae; Pardo-C\'ardenas et al., 2013) to $712.00\ \mathrm{kg/h}$ and partitioning load across the $61$ Alfa Laval WHPX513 centrifuges ($11.1855\ \mathrm{kW}$ each $= 682.32\ \mathrm{kW}$), FlowCam optical monitoring ($0.83\ \mathrm{kW}$), seawater/make-up pumping ($0.49\ \mathrm{kW}$), and raceway paddlewheel agitators ($1{,}004.29\ \mathrm{kW}$). Whereas harvesting and downstream units operate at a $90\%$ stream factor ($7{,}884\ \mathrm{h/yr}$), paddlewheel agitators maintain $0.25\ \mathrm{m/s}$ raceway circulation continuously ($8{,}760\ \mathrm{h/yr}$) to prevent pond sedimentation and anoxic culture crash. Downstream shaft/electrical loads ($14.22\ \mathrm{kW}$, $\$5{,}336.63/\mathrm{yr}$) are minor by comparison, bringing total plant electrical demand to $1{,}701.65\ \mathrm{kW}$ and $\$680{,}469.91/\mathrm{yr}$ (Table~\ref{tab:elec_util}).
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Electrical Power Requirements and Annual Utility Costs}
+  \label{tab:elec_util}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{7pt}
+  \footnotesize
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    \textbf{Process Section / Equipment Unit} & \textbf{Power (kW)} & \textbf{Hourly Cost (\$/h)} & \textbf{Annual Cost (\$/yr)} \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{\textbf{Part 1: Upstream Cultivation and Dewatering}}} \\
+    \hspace{0.8em}Water Feed Pump ($0.66\ \mathrm{HP}$)$^\dagger$         & 0.49     & 0.02  & 183.89 \\
+    \hspace{0.8em}Disc-Stack Centrifuges ($61\times$ WHPX513)             & 682.32   & 32.48 & 256,058.27 \\
+    \hspace{0.8em}FlowCam 8000 Monitoring System                          & 0.83     & 0.04  & 311.48 \\
+    \hspace{0.8em}Raceway Pond Paddlewheel Agitators ($8{,}760\ \mathrm{h/yr}$) & 1,004.29 & 47.80 & 418,763.52 \\
+    \hspace{0.8em}\textit{Subtotal: Upstream Electricity}$^\dagger$       & \textit{1,687.43} & \textit{80.32} & \textit{675,133.27} \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{\textbf{Part 2: Downstream Aspen Plus Process ($7{,}884\ \mathrm{h/yr}$)}}} \\
+    \hspace{0.8em}Hexane Solid--Liquid Extractor (\texttt{EXTRACT})       & 1.87     & 0.09  & 703.15 \\
+    \hspace{0.8em}Biomass Tray Dryer (\texttt{DRYER})                     & 2.66     & 0.13  & 996.65 \\
+    \hspace{0.8em}Glycerol Liquid--Liquid Decanter (\texttt{DECANT})      & 1.39     & 0.07  & 522.02 \\
+    \hspace{0.8em}B10 Inline Fuel Blender (\texttt{BLENDER})              & 8.30     & 0.40  & 3,114.81 \\
+    \hspace{0.8em}\textit{Subtotal: Downstream Electricity}               & \textit{14.22} & \textit{0.68} & \textit{5,336.63} \\
+    \midrule
+    \textbf{Total Plant Electricity}                                      & \textbf{1,701.65} & \textbf{81.00} & \textbf{680,469.91} \\
+    \bottomrule
+  \end{tabular}
+  \fignote{$\dagger$ In the spreadsheet energy balance, total upstream power ($1{,}687.43\ \mathrm{kW}$, $\$675{,}133.27/\mathrm{yr}$) was fixed by literature scaling, with agitator power evaluated by difference; the $0.49\ \mathrm{kW}$ ($183.89\ \$/\mathrm{yr}$) feed pump load is itemized for completeness and subsumed within that upstream allowance.}
+\end{table*}
+
+\subsection{Cooling Water and Natural Gas Thermal Duties}
+
+Cooling water ($\$0.354/\mathrm{GJ}$) is required only in the downstream biorefinery, totaling $19.62\ \mathrm{GJ/h}$ and $\$54{,}749.96/\mathrm{yr}$ (Table~\ref{tab:thermal_util}, top). Over $96.9\%$ ($19.02\ \mathrm{GJ/h}$, or $5{,}284.27\ \mathrm{kW}$) of the cooling load originates in the overhead hexane condenser of \texttt{DIST1}. Although substituting mechanical refrigeration at \texttt{DIST1} could shrink condenser surface area and column capital cost, refrigeration compression power would outweigh the modest $\$53{,}093/\mathrm{yr}$ cooling-water expense; this trade-off merits detailed evaluation prior to commercial scale-up. Note that although \texttt{HEATX1} and \texttt{HEATX2} operate as process-to-process feed--bottoms exchangers in Figure~\ref{fig:aspen_pfd}, conservative trim cooling-water allowances ($\$251.01/\mathrm{yr}$ and $\$506.25/\mathrm{yr}$) were retained in the utility budget.
+
+Natural gas firing ($\$2.61/\mathrm{Mcf}$, $1\ \mathrm{Mcf} \approx 293.07\ \mathrm{kWh}$ thermal) supplies the reboilers of \texttt{DIST1} ($5{,}309.75\ \mathrm{kW}$) and \texttt{DIST2} ($79.34\ \mathrm{kW}$), totaling $5{,}389.09\ \mathrm{kW}$ ($18.39\ \mathrm{Mcf/h}$) at steady state (Table~\ref{tab:thermal_util}, bottom). To account for non-steady-state warm-up across five scheduled maintenance turnarounds per year, an additional $10\ \mathrm{days/yr}$ ($240\ \mathrm{h/yr}$) of full firing duty—including $11.58\ \mathrm{kW}$ ($24.75\ \$/\mathrm{yr}$) on startup trim heater \texttt{HEATER}—is incorporated, yielding $\$389{,}899.69/\mathrm{yr}$ in natural gas expenditure. Modeling natural gas as pure methane ($\mathrm{CH_4} + 2\,\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\,\mathrm{H_2O}$) generates $23.99\ \mathrm{kmol/h}$ ($1{,}055.77\ \mathrm{kg/h}$) of $\mathrm{CO_2}$ and $47.98\ \mathrm{kmol/h}$ of $\mathrm{H_2O}$ vapor. Routing cooled flue gas directly into the raceway pond offsets $71.0\%$ of the $1{,}486.21\ \mathrm{kg/h}$ photosynthetic $\mathrm{CO_2}$ demand, reducing external $\mathrm{CO_2}$ purchases to $430.44\ \mathrm{kg/h}$.
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Downstream Cooling Water and Natural Gas Thermal Duties and Annual Costs}
+  \label{tab:thermal_util}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{6pt}
+  \footnotesize
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \textbf{Cooling Water Consumer ($7{,}884\ \mathrm{h/yr}$)} & \textbf{Duty (kW)} & \textbf{Energy (GJ/h)} & \textbf{Hourly (\$/h)} & \textbf{Annual Cost (\$/yr)} \\
+    \midrule
+    Heat Exchanger 1 (\texttt{HEATX1}, trim allowance) & 24.98    & 0.09  & 0.03 & 251.01 \\
+    Distillation Column 1 Condenser (\texttt{DIST1})   & 5,284.27 & 19.02 & 6.73 & 53,093.04 \\
+    Biodiesel Reactor Jacket (\texttt{RSTOIC})         & 2.47     & 0.01  & $<0.01$ & 24.82 \\
+    Heat Exchanger 2 (\texttt{HEATX2}, trim allowance) & 50.39    & 0.18  & 0.06 & 506.25 \\
+    Distillation Column 2 Condenser (\texttt{DIST2})   & 60.27    & 0.22  & 0.08 & 605.58 \\
+    Product Cooler (\texttt{HEATX3})                   & 26.80    & 0.10  & 0.03 & 269.27 \\
+    \textbf{Subtotal: Cooling Water}                   & \textbf{5,449.18} & \textbf{19.62} & \textbf{6.94} & \textbf{54,749.96} \\
+    \midrule
+    \textbf{Natural Gas Consumer ($7{,}884\ \mathrm{h/yr} + 240\ \mathrm{h}$ startup)} & \textbf{Duty (kW)} & \textbf{Hourly (\$/h)} & \textbf{Startup (\$/yr)} & \textbf{Annual Cost (\$/yr)} \\
+    \midrule
+    Distillation Column 1 Reboiler (\texttt{DIST1})    & 5,309.75 & 47.29 & 11,348.87 & 384,159.11 \\
+    Reactor Trim Heater (\texttt{HEATER}, startup only) & 0.00$^\dagger$ & 0.00 & 24.75 & 24.75 \\
+    Distillation Column 2 Reboiler (\texttt{DIST2})    & 79.34    & 0.71  & 169.59    & 5,740.58 \\
+    \textbf{Subtotal: Natural Gas ($18.39\ \mathrm{Mcf/h}$)} & \textbf{5,389.09} & \textbf{47.99} & \textbf{11,518.45}$^\ddagger$ & \textbf{389,899.69}$^\ddagger$ \\
+    \bottomrule
+  \end{tabular}
+  \fignote{$\dagger$ \texttt{HEATER} startup firing duty is $11.58\ \mathrm{kW}$ over $240\ \mathrm{h/yr}$ ($24.75\ \$/\mathrm{yr}$). $\ddagger$ Spreadsheet subtotal sums \texttt{DIST1} and \texttt{DIST2} continuous + startup gas ($384{,}159.11 + 5{,}740.58 = \$389{,}899.69/\mathrm{yr}$), omitting the $\$24.75/\mathrm{yr}$ startup heater rounding increment.}
+\end{table*}
+
+\subsection{Wastewater Disposal and Consolidated Utility Summary}
+
+The sole liquid effluent neither recycled nor valorized is the alum-containing centrifuge sludge (Stream~9, $166.54\ \mathrm{kg/h}$, or $40.78\ \mathrm{gal/h}$), which incurs $\$3{,}070.52/\mathrm{yr}$ in municipal sewer charges at $\$9.55/1{,}000\ \mathrm{gal}$. Combining all four utility services yields an annual utility expenditure of $\$1{,}128{,}190.08/\mathrm{yr}$, equivalent to $\$143.10$ per operating hour (Table~\ref{tab:total_util}).
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Consolidated Plant-Wide Utility and Wastewater Disposal Summary}
+  \label{tab:total_util}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{10pt}
+  \footnotesize
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    \textbf{Utility Service} & \textbf{Consumption Rate} & \textbf{Unit Tariff} & \textbf{Annual Cost (\$/yr)} \\
+    \midrule
+    Electricity                    & $1{,}701.65\ \mathrm{kW}$      & $\$0.0476/\mathrm{kWh}$       & 680,469.91 \\
+    Cooling Water                  & $19.62\ \mathrm{GJ/h}$         & $\$0.354/\mathrm{GJ}$         & 54,749.96 \\
+    Natural Gas (incl. startups)   & $18.39\ \mathrm{Mcf/h}$        & $\$2.61/\mathrm{Mcf}$         & 389,899.69 \\
+    Municipal Sewer (Stream 9)     & $40.78\ \mathrm{gal/h}$        & $\$9.55/1{,}000\ \mathrm{gal}$ & 3,070.52 \\
+    \midrule
+    \textbf{Total Utilities}       & ---                            & ---                           & \textbf{1,128,190.08} \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+% ==========================================================================
+% 4. EQUIPMENT DESIGN, SPECIFICATIONS, AND PROCESS CONTROL
+% ==========================================================================
+\section{Equipment Design, Specifications, and Process Control}
+
+\subsection{Materials of Construction}
+
+Because brackish/marine make-up water, dissolved electrolytes ($\mathrm{Al_2(SO_4)_3}$, urea, $\mathrm{NaOH}$), and residual moisture traverse the facility, carbon steel would suffer rapid pitting and general corrosion. All non-earthen wetted process vessels, columns, heat exchangers, rotating machinery, and chemical storage tanks were therefore specified in stainless steel to ensure corrosion resistance across the 20-year plant life.
+
+\subsection{Upstream Cultivation and Dewatering Equipment}
+
+Upstream biomass generation and harvesting comprise five unit operations consolidated in Table~\ref{tab:upstream_specs}:
+\begin{itemize}
+  \item \textbf{Algae Raceway Pond:} A shallow, serpentine open channel ($4{,}272.0\ \mathrm{m} \times 20.0\ \mathrm{m} \times 0.50\ \mathrm{m}$; $85{,}440\ \mathrm{m^2}$ or $21.11\ \mathrm{acres}$; $42{,}720\ \mathrm{m^3}$) mixed continuously at $0.25\ \mathrm{m/s}$ by $15\ \mathrm{HP}$ motorized paddlewheels and sparged with $\mathrm{CO_2}$ because atmospheric diffusion alone cannot sustain rapid $2.5$--$3.0\ \mathrm{h}$ doubling kinetics.
+  \item \textbf{Dual Settling Ponds (A \& B):} Two unagitated $20.0\ \mathrm{m}$-wide, $0.50\ \mathrm{m}$-deep basins ($949.33\ \mathrm{m}$ each; $1{,}898.67\ \mathrm{m}$ combined length, $9.38\ \mathrm{acres}$, $18{,}986.67\ \mathrm{m^3}$) operated out-of-phase over $2.0\ \mathrm{h}$ alum flocculation cycles to concentrate algal slurry tenfold ($90\ \mathrm{vol}\%$ water removal).
+  \item \textbf{Water Supply Pump:} Stainless-steel centrifugal pump delivering $14.44\ \mathrm{m^3/h}$ ($63.56\ \mathrm{gpm}$) of Gulf of Mexico seawater/industrial make-up water ($\mathrm{SG} = 1.025$) across a $10.0\ \mathrm{m}$ static head at $80\%$ efficiency ($0.49\ \mathrm{kW}$ / $0.66\ \mathrm{HP}$ shaft power). Diluting marine water with industrial freshwater prevents salt-crust degradation of pond liners while retaining future desalination/seawater cost flexibility.
+  \item \textbf{Disc-Stack Centrifuges ($61\times$):} Parallel Alfa Laval WHPX513 self-cleaning disc-stack centrifuges ($105\ \mathrm{gpm}$ rated throughput, $3.8\ \mathrm{gal}$ sludge-holding space, $15\ \mathrm{HP}$ drive at $230/460\ \mathrm{V}$; Dolphin Centrifuge, 2020) dewatering $6{,}269.68\ \mathrm{gpm}$ of settled slurry to $712.00\ \mathrm{kg/h}$ algal paste. Custom-commissioning fewer high-capacity industrial decanters/centrifuges is recommended during detailed engineering.
+  \item \textbf{FlowCam 8000 Optical Monitoring:} Automated flow-imaging cytometers ($2\ \mu\mathrm{m}$--$1\ \mathrm{mm}$ particle range, $2\times$--$20\times$ objectives, $1920 \times 1200$ CMOS at $60\ \mathrm{fps}$; Yokogawa Fluid Imaging Technologies, 2020) deployed along the raceway loop for early detection of invasive protozoa, rotifers, or competing algae.
+\end{itemize}
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Consolidated Equipment Specifications: Upstream Cultivation, Dewatering, and Monitoring (Part 1)}
+  \label{tab:upstream_specs}
+  \renewcommand{\arraystretch}{1.16}
+  \setlength{\tabcolsep}{5.5pt}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{1.35in}c L{1.35in} Y@{}}
+    \toprule
+    \textbf{Equipment Unit} & \textbf{Qty} & \textbf{Process Contents} & \textbf{Key Mechanical \& Operating Specifications} \\
+    \midrule
+    Algae Raceway Pond & 1 & Algae, $\mathrm{H_2O}$, urea, $\mathrm{CO_2}$ &
+      $L = 4{,}272.0\ \mathrm{m}$, $W = 20.0\ \mathrm{m}$, $D = 0.50\ \mathrm{m}$; $A = 85{,}440\ \mathrm{m^2}$ ($21.11\ \mathrm{acres}$); $V = 42{,}720\ \mathrm{m^3}$; $0.25\ \mathrm{m/s}$ paddlewheels ($15\ \mathrm{HP}$ motors); $\mathrm{CO_2}$ sparging \\
+    \addlinespace[3pt]
+    Settling Ponds (A \& B) & 2 & Algae, $\mathrm{H_2O}$, urea, $\mathrm{CO_2}$, $\mathrm{Al_2(SO_4)_3}$ &
+      Combined $L = 1{,}898.67\ \mathrm{m}$ ($949.33\ \mathrm{m}$ each), $W = 20.0\ \mathrm{m}$, $D = 0.50\ \mathrm{m}$; $A = 37{,}973.33\ \mathrm{m^2}$ ($9.38\ \mathrm{acres}$); $V = 18{,}986.67\ \mathrm{m^3}$; unagitated, $2.0\ \mathrm{h}$ residence \\
+    \addlinespace[3pt]
+    Make-Up Water Pump & 1 & Seawater / industrial $\mathrm{H_2O}$ &
+      Stainless steel; $Q = 14.44\ \mathrm{m^3/h}$ ($63.56\ \mathrm{gpm}$); $\mathrm{SG} = 1.025$; $\Delta h = 10.0\ \mathrm{m}$; $\eta = 80\%$; $P_h = 0.39\ \mathrm{kW}$, $W_s = 0.49\ \mathrm{kW}$ ($0.66\ \mathrm{HP}$) \\
+    \addlinespace[3pt]
+    Disc-Stack Centrifuges & 61 & Algae, $\mathrm{H_2O}$, urea, $\mathrm{Al_2(SO_4)_3}$ &
+      Alfa Laval WHPX513; $298.15\ \mathrm{K}$, $1\ \mathrm{atm}$; $105\ \mathrm{gpm}$ rated capacity each; $3.8\ \mathrm{gal}$ sludge space; $15\ \mathrm{HP}$ ($11.19\ \mathrm{kW}$) motor; $230/460\ \mathrm{V}$ \\
+    \addlinespace[3pt]
+    FlowCam Monitoring & 1+ & Pond suspension sample &
+      FlowCam\textsuperscript{\textregistered}~8000; $2\ \mu\mathrm{m}$--$1\ \mathrm{mm}$ particle size; $20\times/10\times/4\times/2\times$ objectives ($50\ \mu\mathrm{m}$--$1\ \mathrm{mm}$ FOV); $0.05$--$5\ \mathrm{mL/min}$; $1920\times 1200$ CMOS ($60\ \mathrm{fps}$) \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+\subsection{Downstream Extraction, Reaction, Separation, Blending, and Storage}
+
+Table~\ref{tab:downstream_specs} consolidates the operating conditions, hydraulic throughputs, heat-transfer areas, stage configurations, and thermal duties of all downstream stainless-steel process units simulated in Aspen Plus V9, while Table~\ref{tab:storage_specs} summarizes the six atmospheric stainless-steel storage vessels sized for a 7-day chemical reserve. Because pilot-scale make-up rates for $\mathrm{NaOH}$ ($0.36\ \mathrm{m^3}$) and urea ($1.46\ \mathrm{m^3}$) yield small vessel volumes, commercial drum/tote storage or multi-week bulk tanks would be adopted during detailed design, whereas compressing $\mathrm{CO_2}$ as a refrigerated/pressurized liquid would shrink its $323.01\ \mathrm{m^3}$ atmospheric gas holder substantially.
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Consolidated Equipment Specifications: Downstream Biodiesel Production and Blending (Part 2)}
+  \label{tab:downstream_specs}
+  \renewcommand{\arraystretch}{1.05}
+  \setlength{\tabcolsep}{4pt}
+  \scriptsize
+  \begin{tabularx}{\textwidth}{@{}L{1.20in}L{1.20in}L{1.20in}Y@{}}
+    \toprule
+    \textbf{Unit (Aspen Tag)} & \textbf{Model / Function} & \textbf{Process Media} & \textbf{Stainless-Steel Design \& Operating Specifications} \\
+    \midrule
+    Extractor (\texttt{EXTRACT}) & \texttt{SEP} / Lipid solvent extraction & Algae, $\mathrm{H_2O}$, \textit{n}-hexane &
+      $T = 298.15$--$341.00\ \mathrm{K}$, $P = 1.0\ \mathrm{atm}$; $Q_{\mathrm{in}} = 106.14\ \mathrm{gpm}$; power $= 1.87\ \mathrm{kW}$; extracts $86.0\%$ triglycerides, $70.0\%$ FFA \\
+    \addlinespace[3pt]
+    Biomass Dryer (\texttt{DRYER}) & \texttt{SEP} / Meal desolventizing & Spend meal, $\mathrm{H_2O}$, \textit{n}-hexane &
+      $T = 298.15$--$339.50\ \mathrm{K}$, $P = 1.0\ \mathrm{atm}$; $Q_{\mathrm{in}} = 117.08\ \mathrm{gpm}$; top tray surface area $= 80.0\ \mathrm{m^2}$; vaporization duty $= 2.66\ \mathrm{kW}$ \\
+    \addlinespace[3pt]
+    Heat Exchanger 1 (\texttt{HEATX1}) & \texttt{HEATX} / Oil--extract heat recovery & Algal oil, \textit{n}-hexane &
+      Countercurrent; $T_{\max} = 435.26\ \mathrm{K}$, $P = 1.0\ \mathrm{atm}$; hot/cold flow $= 1.23 / 105.67\ \mathrm{gpm}$; $Q = 24.98\ \mathrm{kW}$ ($0.09\ \mathrm{GJ/h}$); $A = 1.15\ \mathrm{m^2}$, $U = 0.85\ \mathrm{kW/(m^2\cdot K)}$, $UA = 0.98\ \mathrm{kW/K}$, $\mathrm{LMTD} = 25.49\ \mathrm{K}$ \\
+    \addlinespace[3pt]
+    Distillation Col. 1 (\texttt{DIST1}) & \texttt{RADFRAC} / Hexane recovery & Algal oil, \textit{n}-hexane &
+      $12$ stages (feed stage~6); $D = 0.50\ \mathrm{m}$, tray spacing $= 0.61\ \mathrm{m}$; $P = 1.0\ \mathrm{atm}$, $Q_{\mathrm{in}} = 106.08\ \mathrm{gpm}$; total condenser ($R = 3.0$, $341.88\ \mathrm{K}$, $-5{,}284.27\ \mathrm{kW}$); kettle reboiler ($V/B = 681.13$, $435.27\ \mathrm{K}$, $+5{,}309.75\ \mathrm{kW}$) \\
+    \addlinespace[3pt]
+    Trim Heater (\texttt{HEATER}) & \texttt{HEATER} / Cold-startup preheater & Algal oil, $\mathrm{MeOH}$, $\mathrm{NaOH}$, trace $\mathrm{H_2O}$/hexane &
+      $T = 333.26\ \mathrm{K}$ ($60.1\,^\circ\mathrm{C}$), $P = 1.0\ \mathrm{atm}$, $Q_{\mathrm{in}} = 3.37\ \mathrm{gpm}$; steady-state $Q = 0.00\ \mathrm{kW}$; startup duty ($25 \rightarrow 60\,^\circ\mathrm{C}$) $= 11.58\ \mathrm{kW}$ \\
+    \addlinespace[3pt]
+    Biodiesel Reactor (\texttt{RSTOIC}) & \texttt{RSTOIC} / Alkaline transesterification & Oil, $\mathrm{MeOH}$, $\mathrm{NaOH}$, FAME, glycerol &
+      $T = 333.15\ \mathrm{K}$ ($60.0\,^\circ\mathrm{C}$), $P = 1.0\ \mathrm{atm}$, liquid phase (vapor frac. $= 0$), $Q_{\mathrm{in}} = 3.37\ \mathrm{gpm}$; $97.7\%$ tripalmitolein conversion; $Q = -2.47\ \mathrm{kW}$ \\
+    \addlinespace[3pt]
+    Heat Exchanger 2 (\texttt{HEATX2}) & \texttt{HEATX} / Reactor--bottoms recovery & FAME, glycerol, $\mathrm{MeOH}$, $\mathrm{NaOH}$, hexane &
+      Countercurrent; $T_{\max} = 548.40\ \mathrm{K}$ ($546.58\ \mathrm{K}$ nominal), $P = 1.0\ \mathrm{atm}$; hot/cold $= 2.98 / 2.70\ \mathrm{gpm}$; $Q = 50.39\ \mathrm{kW}$ ($0.18\ \mathrm{GJ/h}$); $A = 0.73\ \mathrm{m^2}$ ($1.31\ \mathrm{m^2}$ costing basis), $U = 0.85\ \mathrm{kW/(m^2\cdot K)}$, $UA = 0.62\ \mathrm{kW/K}$, $\mathrm{LMTD} = 81.18\ \mathrm{K}$ \\
+    \addlinespace[3pt]
+    Distillation Col. 2 (\texttt{DIST2}) & \texttt{RADFRAC} / Methanol recovery & FAME, glycerol, $\mathrm{MeOH}$, $\mathrm{NaOH}$, hexane &
+      $12$ stages (feed stage~6); $D = 0.50\ \mathrm{m}$, tray spacing $= 0.61\ \mathrm{m}$; $P = 1.0\ \mathrm{atm}$, $Q_{\mathrm{in}} = 3.30\ \mathrm{gpm}$; total condenser ($R = 3.0$, $334.11\ \mathrm{K}$, $-60.27\ \mathrm{kW}$); kettle reboiler ($V/B = 0.68$, $548.40\ \mathrm{K}$, $+79.34\ \mathrm{kW}$) \\
+    \addlinespace[3pt]
+    Heat Exchanger 3 (\texttt{HEATX3}) & \texttt{HEATX} / Decanter trim cooler & Unrefined FAME, glycerol, cooling $\mathrm{H_2O}$ &
+      Countercurrent; $T_{\max} = 399.15 \rightarrow 302.84\ \mathrm{K}$, $P_{\max} = 5.09\ \mathrm{atm}$ (CW side); hot/cold $= 2.53 / 4.20\ \mathrm{gpm}$; $Q = 26.80\ \mathrm{kW}$ ($0.10\ \mathrm{GJ/h}$); $A = 0.94\ \mathrm{m^2}$, $U = 0.85\ \mathrm{kW/(m^2\cdot K)}$, $UA = 0.80\ \mathrm{kW/K}$, $\mathrm{LMTD} = 33.58\ \mathrm{K}$ \\
+    \addlinespace[3pt]
+    Glycerol Decanter (\texttt{DECANT}) & \texttt{SEP} / Gravity phase separation & FAME ($95.2\ \mathrm{wt}\%$), glycerol, trace $\mathrm{NaOH}$ &
+      $T = 302.84\ \mathrm{K}$ ($29.7\,^\circ\mathrm{C}$), $P = 1.0\ \mathrm{atm}$; $Q_{\mathrm{in}} = 2.33\ \mathrm{gpm}$ ($434.00\ \mathrm{kg/h}$ biodiesel out); power $= 1.39\ \mathrm{kW}$ \\
+    \addlinespace[3pt]
+    Fuel Blender (\texttt{BLENDER}) & \texttt{MIXER} / B10 inline blending & Algal biodiesel, petroleum diesel &
+      $T = 298.67$--$302.84\ \mathrm{K}$, $P = 1.0\ \mathrm{atm}$; $Q_{\mathrm{out}} = 21.05\ \mathrm{gpm}$ ($1{,}263.11\ \mathrm{gal/h}$, incl. $125.79\ \mathrm{gal/h}$ FAME); mixing power $= 8.30\ \mathrm{kW}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+\begin{table*}[tbp]
+  \centering
+  \caption{One-Week On-Site Chemical Storage Tank Specifications and Purchased Costs}
+  \label{tab:storage_specs}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{9pt}
+  \footnotesize
+  \begin{tabular}{@{}llrrr@{}}
+    \toprule
+    \textbf{Stored Chemical} & \textbf{Material} & \textbf{Conditions} & \textbf{Volume ($\mathrm{m^3}$)} & \textbf{2020 Cost (\$)} \\
+    \midrule
+    \textit{n}-Hexane make-up             & Stainless steel & $298.15\ \mathrm{K}$, $1.0\ \mathrm{atm}$ & 5.13   & 3,428.94 \\
+    Methanol make-up                      & Stainless steel & $298.15\ \mathrm{K}$, $1.0\ \mathrm{atm}$ & 10.67  & 7,135.57 \\
+    Sodium hydroxide ($\mathrm{NaOH}$)    & Stainless steel & $298.15\ \mathrm{K}$, $1.0\ \mathrm{atm}$ & 0.36   & 239.67 \\
+    Carbon dioxide ($\mathrm{CO_2}$)      & Stainless steel & $298.15\ \mathrm{K}$, $1.0\ \mathrm{atm}$ & 323.01 & 238,655.05 \\
+    Urea ($\mathrm{CO(NH_2)_2}$)          & Stainless steel & $298.15\ \mathrm{K}$, $1.0\ \mathrm{atm}$ & 1.46   & 977.92 \\
+    Aluminum sulfate ($27.7\ \mathrm{wt}\%$ aq.) & Stainless steel & $298.15\ \mathrm{K}$, $1.0\ \mathrm{atm}$ & 22.13  & 14,790.57 \\
+    \midrule
+    \textbf{Total Storage Tank Battery}   & ---             & ---                                       & \textbf{362.76} & \textbf{265,227.72} \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{Process Control Strategy and Operational Considerations}
+
+Reliable continuous operation requires multi-loop feedback and ratio control across the separation, heat-exchange, and reaction trains (Towler \& Sinnott, 2013):
+\begin{itemize}
+  \item \textbf{Distillation Columns (\texttt{DIST1} and \texttt{DIST2}):} With column feed rate set by upstream level control, each column possesses five manipulated control valves corresponding to five degrees of freedom: (a) overhead condenser duty/venting regulates column pressure; (b) reflux drum and column-sump valves regulate vapor--liquid distillate and bottoms levels; and (c) two product-separation loops—a tray-temperature controller manipulating either distillate or bottoms draw (or reboiler boilup) paired with a reflux/boilup flow-ratio controller—maintain solvent recovery and bottoms FAME/oil purity.
+  \item \textbf{Heat Exchangers and Condensers:} Because process stream flow rates are fixed by upstream mass balance, \texttt{HEATX1}--\texttt{HEATX3} employ fractional bypass control around the exchanger tubes to hit target outlet temperatures ($60\,^\circ\mathrm{C}$ reactor feed and $30\,^\circ\mathrm{C}$ decanter feed). Non-subcooled total condensers utilize pressure control rather than temperature control.
+  \item \textbf{Transesterification Reactor (\texttt{RSTOIC}):} Redundant thermocouples modulate cooling-water flow through the reactor jacket to hold temperature near $60\,^\circ\mathrm{C}$ and below the $65\,^\circ\mathrm{C}$ methanol-boiling/conversion ceiling. A vent-gas pressure control valve maintains slight positive pressure above ambient to prevent humid air ingress, differential-pressure transmitters infer liquid holdup level, and variable-frequency drives regulate impeller agitation speed.
+  \item \textbf{Biological Contamination, Water Source, and Storage Scale:} While $5.0\ \mathrm{kg}$ of abscisic acid ($\mathrm{ABA}$, $\$3.34\ \mathrm{million}$ initial reserve) is budgeted as an endogenous algal defense hormone against non-algal grazers and parasites (Carney \& Lane, 2014), $\mathrm{ABA}$ cannot selectively suppress competing wild microalgae strains and lacks pilot-pond validation; frequent contamination events would rapidly erode profitability. Similarly, replacing $\$98{,}497/\mathrm{yr}$ of industrial water with Gulf seawater could supply trace micronutrients free of charge if pretreatment prevents marine pathogen introduction.
+\end{itemize}
+
+% ==========================================================================
+% 5. SAFETY, HEALTH, AND ENVIRONMENTAL CONSIDERATIONS
+% ==========================================================================
+\section{Safety, Health, and Environmental Considerations}
+
+\subsection{Chemical Exposure Hazards and Emergency Response}
+
+The biorefinery handles volatile, flammable, corrosive, and toxic chemicals requiring strict industrial hygiene controls, safety showers, eyewash stations, explosion-proof ventilation, chemical-resistant personal protective equipment (PPE), and operator hazard training. Table~\ref{tab:chem_hazards} summarizes the primary chemical hazards and first-aid protocols across the plant inventory based on manufacturer Safety Data Sheets (Cayman Chemical, 2015; Fisher Scientific, 2014a, 2014b, 2015a, 2015b; Mercuria Energy Group, 2015; National Biodiesel Board, 2015).
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Summary of Process Chemical Hazards, Physiological Effects, and Emergency Response Protocols}
+  \label{tab:chem_hazards}
+  \renewcommand{\arraystretch}{1.16}
+  \setlength{\tabcolsep}{5pt}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}L{1.15in}L{1.30in}Y L{1.85in}@{}}
+    \toprule
+    \textbf{Chemical} & \textbf{Primary GHS Hazards} & \textbf{Acute \& Chronic Health Effects} & \textbf{Emergency First-Aid Protocol} \\
+    \midrule
+    \textit{n}-Hexane ($\mathrm{C_6H_{14}}$) & Highly flammable liquid/vapor; neurotoxin; aspiration hazard &
+      Ocular/dermal irritation, CNS depression, dizziness, asphyxiation; chronic exposure causes peripheral neuropathy, motor incoordination, and reproductive toxicity &
+      Move to fresh air ($\mathrm{O_2}$/artificial respiration if needed); flush eyes/skin $\ge 15\ \mathrm{min}$ removing contaminated clothing; do \textit{not} induce vomiting; immediate medical aid \\
+    \addlinespace[3pt]
+    Methanol ($\mathrm{CH_3OH}$) & Flammable liquid/vapor; acute oral/dermal/inhalation toxicity &
+      Headache, nausea, dermatitis, CNS depression, metabolic acidosis, optic nerve damage, permanent blindness, or death; cumulative slow-elimination poison &
+      Move to fresh air; flush eyes/skin $\ge 15\ \mathrm{min}$; do \textit{not} induce vomiting; urgent medical transport (clinical ethanol or fomepizole competitively inhibits alcohol dehydrogenase) \\
+    \addlinespace[3pt]
+    Sodium Hydroxide ($\mathrm{NaOH}$) & Hygroscopic; severe skin/eye corrosive &
+      Severe chemical burns, corneal ulceration/blindness, gastrointestinal perforation, chemical pneumonitis, and respiratory edema &
+      Flush eyes/skin $\ge 15\ \mathrm{min}$ with copious water; remove clothing; do \textit{not} induce vomiting; administer $\mathrm{O_2}$ if breathing labored; immediate medical care \\
+    \addlinespace[3pt]
+    Aluminum Sulfate ($\mathrm{Al_2(SO_4)_3}$) & Corrosive irritant; serious eye damage &
+      Severe ocular damage, skin and mucous-membrane irritation, gastrointestinal distress &
+      Irrigate eyes $\ge 30\ \mathrm{min}$ (ophthalmologist consult); wash skin $15$--$20\ \mathrm{min}$ with soap/water; rinse mouth without vomiting \\
+    \addlinespace[3pt]
+    Carbon Dioxide ($\mathrm{CO_2}$) & Simple asphyxiant; pressurized gas hazard &
+      Tachypnea, tachycardia, oxygen displacement, and rapid suffocation in confined pits or trenches &
+      Evacuate with SCBA/fresh air, artificial respiration if apneic; flush exposed eyes $\ge 10\ \mathrm{min}$ \\
+    \addlinespace[3pt]
+    Urea ($\mathrm{CO(NH_2)_2}$) & Mild ocular, dermal, and respiratory irritant &
+      Eye, skin, respiratory-tract, and gastrointestinal irritation upon dust/solution contact &
+      Flush eyes/skin $\ge 15\ \mathrm{min}$; rinse mouth if conscious (do not induce vomiting); medical evaluation if symptoms persist \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+\subsection{Thermal, Mechanical, and Severe-Weather Process Safeguards}
+
+Although all process vessels operate at $1.0\ \mathrm{atm}$ (with $5.09\ \mathrm{atm}$ confined solely to cooling-water tubes in \texttt{HEATX3}), overpressure relief valves are installed across all closed vessels and budgeted within direct piping costs ($68\%$ of delivered equipment). Stainless-steel equipment should undergo non-destructive mechanical-fatigue and wall-thickness inspections every $3$--$4\ \mathrm{years}$. In exothermic reactor \texttt{RSTOIC}, feed isolation valves are configured \textit{fail-closed} and effluent discharge valves \textit{fail-open} so that a loss of utility power immediately halts reactant addition and drains inventory rather than risking thermal runaway.
+
+A critical thermal ignition hazard exists around \texttt{DIST2} and \texttt{HEATX2}: the \texttt{DIST2} kettle reboiler operates at $548.40\ \mathrm{K}$ ($275.25\,^\circ\mathrm{C}$) and \texttt{HEATX2} reaches $546.58$--$548.40\ \mathrm{K}$, exceeding the autoignition temperature of \textit{n}-hexane ($\sim 225\,^\circ\mathrm{C}$ / $498\ \mathrm{K}$). Any flange leak or mechanical rupture releasing hexane vapor near \texttt{DIST2} or \texttt{HEATX2} could trigger a vapor-cloud explosion and secondary methanol/diesel fires; accordingly, double mechanical seals, continuous lower-explosive-limit (LEL) hydrocarbon detectors, thermal insulation shrouding, and physical firewall segregation between extraction (\texttt{EXTRACT}/\texttt{DIST1}) and high-temperature FAME distillation (\texttt{DIST2}) are mandatory.
+
+In the upstream cultivation yard, pond levee failure poses minimal ecotoxicity because dilute \textit{C.~vulgaris} suspension is non-hazardous, though localized flooding hazards require perimeter berms, and transparent greenhouse/glass enclosures over the ponds are recommended to minimize external biological contamination. Because coastal Louisiana is exposed to Gulf hurricanes and storm surge, structural wind-load anchoring, elevated electrical switchgear, and flood-resistant building construction are essential loss-prevention investments.
+
+\subsection{Carbon Footprint and Environmental Compliance}
+
+Combusting $18.39\ \mathrm{Mcf/h}$ of natural gas generates $1{,}055.77\ \mathrm{kg/h}$ of $\mathrm{CO_2}$, all of which is captured and sparged into the raceway pond to reduce purchased $\mathrm{CO_2}$ from $1{,}486.21\ \mathrm{kg/h}$ to $430.44\ \mathrm{kg/h}$. Based on literature fixation stoichiometry (Pardo-C\'ardenas et al., 2013), photosynthesis fixes approximately $421.67\ \mathrm{kg/h}$ of the sparged $\mathrm{CO_2}$ into algal biomass while $\sim 1{,}064.5\ \mathrm{kg/h}$ degasses across the pond surface; supplemental atmospheric $\mathrm{CO_2}$ uptake across the $21.11\ \mathrm{acre}$ raceway can push net facility carbon balance toward carbon neutrality or net-negative emissions. Even under a worst-case complete-outgassing scenario ($1{,}486.21\ \mathrm{kg/h}$ $\mathrm{CO_2}$), non-toxic $\mathrm{CO_2}$ venting complies with Louisiana State Implementation Plan (SIP) air-quality regulations (U.S. Environmental Protection Agency, 2020). Sourcing flue-gas $\mathrm{CO_2}$ from a neighboring power plant could eliminate the remaining $\$55{,}994/\mathrm{yr}$ $\mathrm{CO_2}$ expense, provided flue-gas scrubbing removes $\mathrm{SO_x}$, $\mathrm{NO_x}$, and heavy-metal particulates toxic to microalgae.
+
+% ==========================================================================
+% 6. TECHNO-ECONOMIC ANALYSIS
+% ==========================================================================
+\section{Techno-Economic Analysis}
+
+\subsection{Purchased Equipment Cost Summary}
+
+Purchased equipment costs ($E'$) in 2020 USD were estimated by combining Aspen Process Economic Analyzer (APEA V9) base carbon-steel module quotes with the correlations of Peters, Timmerhaus, and West (2003), applying a carbon-to-stainless-steel metallurgy factor of $F_M = 22{,}506 / 11{,}714 = 1.921$ and a 2002-to-2020 Chemical Engineering Plant Cost Index (CEPCI) escalation factor of $723.3 / 438.0 = 1.651$. Open raceway ponds ($21.11\ \mathrm{acres}$) were escalated from a $\$32{,}500/\mathrm{acre}$ earthen baseline (American Energy Independence, 2012) to $\$45{,}000/\mathrm{acre}$ to incorporate $\mathrm{CO_2}$ sparging headers and paddlewheel drives, whereas unagitated settling ponds ($9.38\ \mathrm{acres}$) were costed at $\$28{,}000/\mathrm{acre}$. Including $61$ WHPX513 centrifuges at $\$40{,}000/\mathrm{unit}$ ($\$2.440\ \mathrm{million}$, or $46.9\%$ of total equipment cost; Dolphin Centrifuge, 2020) and a $\$100{,}000$ FlowCam monitoring allowance brings total purchased equipment to $E' = \$5{,}200{,}125.29$ (Table~\ref{tab:equip_costs}).
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Purchased Equipment Cost Summary (2020 Stainless-Steel and Vendor Basis)}
+  \label{tab:equip_costs}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{8pt}
+  \footnotesize
+  \begin{tabular}{@{}lcrr@{}}
+    \toprule
+    \textbf{Equipment Unit} & \textbf{Quantity / Size} & \textbf{Unit Cost (\$)} & \textbf{Total Cost (\$)} \\
+    \midrule
+    Algae Raceway Pond (incl. paddlewheels \& $\mathrm{CO_2}$ grid) & $21.11\ \mathrm{acres}$ & 45,000.00 & 949,950.00 \\
+    Settling Ponds (A \& B, unagitated)                             & $9.38\ \mathrm{acres}$  & 28,000.00 & 262,640.00 \\
+    Make-Up Water Pump                                              & $1\ \mathrm{unit}$      & 3,884.00  & 3,884.00 \\
+    Disc-Stack Centrifuges (Alfa Laval WHPX513)                     & $61\ \mathrm{units}$    & 40,000.00 & 2,440,000.00 \\
+    FlowCam 8000 Monitoring System                                  & $1\ \mathrm{system}$    & 100,000.00 & 100,000.00 \\
+    Solid--Liquid Hexane Extractor (\texttt{EXTRACT})               & $1\ \mathrm{unit}$      & 43,229.04 & 43,229.04 \\
+    Biomass Tray Dryer (\texttt{DRYER}, $80\ \mathrm{m^2}$)         & $1\ \mathrm{unit}$      & 205,772.63 & 205,772.63 \\
+    Heat Exchanger 1 (\texttt{HEATX1}, $1.15\ \mathrm{m^2}$)        & $1\ \mathrm{unit}$      & 13,826.90 & 13,826.90 \\
+    Distillation Column 1 (\texttt{DIST1}, 12 stages)               & $1\ \mathrm{unit}$      & 408,658.55 & 408,658.55 \\
+    Startup Trim Heater (\texttt{HEATER}, $11.58\ \mathrm{kW}$)     & $1\ \mathrm{unit}$      & 105,957.55 & 105,957.55 \\
+    Biodiesel Transesterification Reactor (\texttt{RSTOIC})         & $1\ \mathrm{unit}$      & 126,420.93 & 126,420.93 \\
+    Heat Exchanger 2 (\texttt{HEATX2}, $1.31\ \mathrm{m^2}$ basis)  & $1\ \mathrm{unit}$      & 15,750.64 & 15,750.64 \\
+    Distillation Column 2 (\texttt{DIST2}, 12 stages)               & $1\ \mathrm{unit}$      & 173,876.81 & 173,876.81 \\
+    Heat Exchanger 3 (\texttt{HEATX3}, $0.94\ \mathrm{m^2}$)        & $1\ \mathrm{unit}$      & 12,874.43 & 12,874.43 \\
+    Glycerol Liquid--Liquid Decanter (\texttt{DECANT})              & $1\ \mathrm{unit}$      & 29,587.88 & 29,587.88 \\
+    B10 Inline Fuel Blender (\texttt{BLENDER})                      & $1\ \mathrm{unit}$      & 42,468.21 & 42,468.21 \\
+    Chemical Storage Tank Battery ($6\ \mathrm{tanks}$)             & $362.76\ \mathrm{m^3}$  & ---       & 265,227.72 \\
+    \midrule
+    \textbf{Total Purchased Equipment Cost ($E'$)}                  & ---                     & ---       & \textbf{5,200,125.29} \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{Fixed and Total Capital Investment}\label{sec:capital_inv}
+
+Applying Peters and Timmerhaus ratio factors to the delivered equipment basis ($E_{\mathrm{del}} = 1.10\,E' = \$5{,}720{,}137.81$) yields $\$20{,}592{,}496.13$ in direct installed plant costs ($3.60\,E_{\mathrm{del}}$) and $\$8{,}236{,}998.45$ in indirect costs ($1.44\,E_{\mathrm{del}}$), establishing a Fixed Capital Investment (FCI) of $\$28{,}829{,}494.58$ (Table~\ref{tab:capital_inv}). Adding working capital ($0.89\,E_{\mathrm{del}} = \$5{,}090{,}922.65$), $45.49\ \mathrm{acres}$ of Louisiana land at $\$2{,}000/\mathrm{acre}$ ($\$90{,}980.00$, comprising $21.11\ \mathrm{acres}$ raceway pond, $9.38\ \mathrm{acres}$ settling ponds, and $15.00\ \mathrm{acres}$ process yard), and initial startup feedstock/biocide inventory ($\$3{,}736{,}334.01$, Table~\ref{tab:startup_inv}) brings Total Capital Investment (TCI) to $\$37{,}747{,}731.24$ without federal assistance, or $\$12{,}747{,}731.24$ with the $\$25{,}000{,}000$ grant.
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Fixed and Total Capital Investment Summary}
+  \label{tab:capital_inv}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{10pt}
+  \footnotesize
+  \begin{tabular}{@{}lcr@{}}
+    \toprule
+    \textbf{Capital Investment Component} & \textbf{Factor} & \textbf{Cost (\$)} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{\textbf{Direct Capital Costs}}} \\
+    \hspace{0.8em}Purchased equipment ($E'$)                               & $1.00\,E'$            & 5,200,125.29 \\
+    \hspace{0.8em}Equipment delivery                                       & $0.10\,E'$            & 520,012.53 \\
+    \hspace{0.8em}\textit{Subtotal: Delivered equipment ($E_{\mathrm{del}}$)} & $1.00\,E_{\mathrm{del}}$ & \textit{5,720,137.81} \\
+    \hspace{0.8em}Purchased equipment installation                         & $0.47\,E_{\mathrm{del}}$ & 2,688,464.77 \\
+    \hspace{0.8em}Instrumentation and controls (installed)                 & $0.36\,E_{\mathrm{del}}$ & 2,059,249.61 \\
+    \hspace{0.8em}Piping and pressure-relief valves (installed)            & $0.68\,E_{\mathrm{del}}$ & 3,889,693.71 \\
+    \hspace{0.8em}Electrical systems (installed)                           & $0.11\,E_{\mathrm{del}}$ & 629,215.16 \\
+    \hspace{0.8em}Buildings (including services)                           & $0.18\,E_{\mathrm{del}}$ & 1,029,624.81 \\
+    \hspace{0.8em}Yard improvements                                        & $0.10\,E_{\mathrm{del}}$ & 572,013.78 \\
+    \hspace{0.8em}Service facilities (installed)                           & $0.70\,E_{\mathrm{del}}$ & 4,004,096.47 \\
+    \textbf{Total Direct Costs}                                            & $\mathbf{3.60\,E_{\mathrm{del}}}$ & \textbf{20,592,496.13} \\
+    \midrule
+    \multicolumn{3}{@{}l}{\textit{\textbf{Indirect Capital Costs}}} \\
+    \hspace{0.8em}Engineering and supervision                              & $0.33\,E_{\mathrm{del}}$ & 1,887,645.48 \\
+    \hspace{0.8em}Construction expenses                                    & $0.41\,E_{\mathrm{del}}$ & 2,345,256.50 \\
+    \hspace{0.8em}Legal expenses                                           & $0.04\,E_{\mathrm{del}}$ & 228,805.51 \\
+    \hspace{0.8em}Contractor's fee                                         & $0.22\,E_{\mathrm{del}}$ & 1,258,430.32 \\
+    \hspace{0.8em}Contingency                                              & $0.44\,E_{\mathrm{del}}$ & 2,516,860.64 \\
+    \textbf{Total Indirect Costs}                                          & $\mathbf{1.44\,E_{\mathrm{del}}}$ & \textbf{8,236,998.45} \\
+    \midrule
+    \textbf{Fixed Capital Investment (FCI)}                                & $\mathbf{5.04\,E_{\mathrm{del}}}$ & \textbf{28,829,494.58} \\
+    Working capital                                                        & $0.89\,E_{\mathrm{del}}$ & 5,090,922.65 \\
+    Land acquisition ($45.49\ \mathrm{acres}$ at $\$2{,}000/\mathrm{acre}$) & ---                  & 90,980.00 \\
+    Initial startup feedstock \& abscisic acid inventory                   & ---                   & 3,736,334.01 \\
+    \midrule
+    \textbf{Total Capital Investment (TCI, Without Grant)}                 & ---                   & \textbf{37,747,731.24} \\
+    \textbf{Net Private Capital Investment (With \$25M Federal Grant)}     & ---                   & \textbf{12,747,731.24} \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{Annual Manufacturing and Operating Costs}
+
+Steady-state annual operating costs ($7{,}884\ \mathrm{h/yr}$, excluding capital depreciation) combine raw-material feedstocks ($\$18{,}679{,}918.87/\mathrm{yr}$), plant utilities ($\$1{,}128{,}190.08/\mathrm{yr}$, Table~\ref{tab:total_util}), and labor, supervision, maintenance, and plant overhead ($\$8{,}369{,}734.09/\mathrm{yr}$), totaling $\$28{,}177{,}843.04/\mathrm{yr}$ (Table~\ref{tab:mfg_costs}). Although petroleum diesel blending stock ($1{,}133.00\ \mathrm{gal/h}$ at $\$1.942/\mathrm{gal}$; U.S. Energy Information Administration, 2020) represents $92.9\%$ ($\$17.347\ \mathrm{million/yr}$) of feedstock expenditure, it is immediately resold within the $\$4.00/\mathrm{gal}$ B10 blend, generating substantial positive margin. Among algal processing chemicals, \textit{n}-hexane make-up ($14.25\ \mathrm{kg/h}$ at $\$7.34/\mathrm{kg}$, or $\$824{,}626.98/\mathrm{yr}$; Lab Alley, 2020) is the largest expense, justifying the 12-stage distillation columns installed for $99.9\%$ solvent recovery. Staffing assumes $5$ plant operators per shift at $\$45.00/\mathrm{h}$ and $1$ control-laboratory analyst per shift at $\$55.00/\mathrm{h}$ across $7{,}884\ \mathrm{h/yr}$.
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Annual Steady-State Manufacturing and Operating Cost Summary ($7{,}884\ \mathrm{h/yr}$)}
+  \label{tab:mfg_costs}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{7pt}
+  \footnotesize
+  \begin{tabular}{@{}llrr@{}}
+    \toprule
+    \textbf{Cost Category / Item} & \textbf{Consumption / Basis} & \textbf{Unit Rate} & \textbf{Annual Cost (\$/yr)} \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{\textbf{Raw-Material Feedstocks}}} \\
+    \hspace{0.8em}Methanol make-up                        & $49.35\ \mathrm{kg/h}$       & $\$0.600/\mathrm{kg}$         & 233,431.52 \\
+    \hspace{0.8em}Make-up water                           & $3.81\ \mathrm{k\,gal/h}$    & $\$3.28/1{,}000\ \mathrm{gal}$ & 98,497.21 \\
+    \hspace{0.8em}\textit{n}-Hexane make-up               & $14.25\ \mathrm{kg/h}$       & $\$7.340/\mathrm{kg}$         & 824,626.98 \\
+    \hspace{0.8em}Purchased $\mathrm{CO_2}$ (net of flue gas) & $430.44\ \mathrm{kg/h}$  & $\$0.0165/\mathrm{kg}$        & 55,994.10 \\
+    \hspace{0.8em}Urea nutrient                           & $11.52\ \mathrm{kg/h}$       & $\$0.371/\mathrm{kg}$         & 33,695.59 \\
+    \hspace{0.8em}Aluminum sulfate flocculant             & $43.78\ \mathrm{kg/h}$       & $\$0.198/\mathrm{kg}$         & 68,485.46 \\
+    \hspace{0.8em}Sodium hydroxide catalyst               & $4.60\ \mathrm{kg/h}$        & $\$0.500/\mathrm{kg}$         & 18,133.20 \\
+    \hspace{0.8em}Petroleum diesel blendstock             & $1{,}133.00\ \mathrm{gal/h}$ & $\$1.942/\mathrm{gal}$        & 17,347,054.82 \\
+    \hspace{0.8em}\textit{Subtotal: Feedstocks}           & ---                          & ---                           & \textit{18,679,918.87} \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{\textbf{Utilities and Sewer Disposal (Table~\ref{tab:total_util})}}} \\
+    \hspace{0.8em}\textit{Subtotal: Utilities}            & ---                          & ---                           & \textit{1,128,190.08} \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textit{\textbf{Labor, Maintenance, and Plant Overhead}}} \\
+    \hspace{0.8em}Operating labor                         & $5\ \mathrm{workers/shift}$  & $\$45.00/\mathrm{h}$          & 1,773,900.00 \\
+    \hspace{0.8em}Control laboratory                      & $1\ \mathrm{worker/shift}$   & $\$55.00/\mathrm{h}$          & 433,620.00 \\
+    \hspace{0.8em}Maintenance labor$^\dagger$             & $2\%$ of capital ($0.02\,\mathrm{TCI}$) & ---                & 754,954.62 \\
+    \hspace{0.8em}Supervisory labor                       & $30\%$ of total labor        & ---                           & 888,742.39 \\
+    \hspace{0.8em}Employee benefits                       & $2\%$ of labor $+$ superv.   & ---                           & 77,024.34 \\
+    \hspace{0.8em}Plant overhead                          & $80\%$ of equipment ($E'$)   & ---                           & 4,160,100.23 \\
+    \hspace{0.8em}Maintenance materials                   & $2\%$ of equipment ($E'$)    & ---                           & 104,002.51 \\
+    \hspace{0.8em}Operating supplies                      & $10\%$ of operating labor    & ---                           & 177,390.00 \\
+    \hspace{0.8em}\textit{Subtotal: Labor \& Overhead}    & ---                          & ---                           & \textit{8,369,734.09} \\
+    \midrule
+    \textbf{Total Annual Manufacturing \& Operating Cost} & ---                          & ---                           & \textbf{28,177,843.04} \\
+    \bottomrule
+  \end{tabular}
+  \fignote{$\dagger$ Labeled ``$2\%$ of Total Fixed Capital'' in draft summary tables, but evaluated in the economic workbook against full unsubsidized $\mathrm{TCI}$ ($0.02 \times \$37{,}747{,}731.24 = \$754{,}954.62/\mathrm{yr}$).}
+\end{table*}
+
+\subsection{Revenue, Depreciation, and Rate-of-Return Analysis}
+
+Annual plant revenue combines three product streams: $10{,}318{,}141\ \mathrm{gal/yr}$ of B10 fuel sold at $\$4.00/\mathrm{gal}$ ($\$41{,}272{,}564.16/\mathrm{yr}$), $2{,}233{,}499\ \mathrm{kg/yr}$ of dried algal protein/carbohydrate animal feed (\texttt{DRYSTOCK}) sold at $\$0.47/\mathrm{kg}$ ($\$1{,}049{,}744.37/\mathrm{yr}$; Laurens, 2017), and $913{,}346\ \mathrm{lb/yr}$ ($414{,}287\ \mathrm{kg/yr}$) of crude glycerol sold at $\$0.05/\mathrm{lb}$ ($\$45{,}667.32/\mathrm{yr}$; Yang et al., 2012), yielding $\$42{,}367{,}975.83/\mathrm{yr}$ in gross revenue (Table~\ref{tab:profit_ror}). Deducting feedstocks and utilities leaves an annual gross profit of $\$22{,}559{,}866.88/\mathrm{yr}$, and deducting labor, maintenance, and overhead leaves a pre-tax annual net profit of $\$14{,}190{,}132.79/\mathrm{yr}$. Combined corporate income tax ($20\%$ of net profit) and local property tax/insurance ($2.5\%$ of FCI) equal $\$3{,}558{,}763.92/\mathrm{yr}$, partially offset each year by 20-year declining-basis MACRS equipment depreciation tax credits (averaging $\$930{,}819/\mathrm{yr}$; see Appendix~\ref{app:calcs}, Table~\ref{tab:macrs_sched}).
+
+Over the 20-year recovery horizon (with $0\%$ interest accrued on retained earnings), cumulative after-tax profit reaches $\$230{,}943{,}777.24$. Without the $\$25\ \mathrm{million}$ federal grant ($\mathrm{TCI} = \$37.748\ \mathrm{million}$), cumulative ROR is $511.81\%$ ($25.59\%/\mathrm{yr}$ annualized), exceeding the $10\%$ hurdle rate more than fiftyfold and proving that the biorefinery does not rely on government subsidies for viability. Accepting the $\$25\ \mathrm{million}$ grant lowers private capital outlay to $\$12.748\ \mathrm{million}$ while surrendering $25\%$ of cumulative profits ($\$57.736\ \mathrm{million}$) to the federal partner; net private cumulative profit equals $\$173{,}207{,}832.93$, propelling the 20-year ROR to $1{,}258.73\%$ ($62.94\%/\mathrm{yr}$ annualized).
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Annual Revenue, Profitability, and 20-Year Rate-of-Return Summary}
+  \label{tab:profit_ror}
+  \renewcommand{\arraystretch}{1.15}
+  \setlength{\tabcolsep}{10pt}
+  \footnotesize
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    \textbf{Financial Metric} & \textbf{Without Federal Grant} & \textbf{With \$25M Federal Grant} \\
+    \midrule
+    Total Capital Investment (Private Outlay, \$)   & 37,747,731.24  & 12,747,731.24 \\
+    Annual Gross Revenue (\$/yr)                    & 42,367,975.83  & 42,367,975.83 \\
+    Annual Gross Profit (Rev. $-$ Mat. $-$ Util., \$/yr) & 22,559,866.88 & 22,559,866.88 \\
+    Annual Net Operating Profit Before Tax (\$/yr)  & 14,190,132.79  & 14,190,132.79 \\
+    Annual Tax \& Insurance ($20\%$ Net $+ 2.5\%$ FCI, \$/yr) & 3,558,763.92 & 3,558,763.92 \\
+    20-Year Gross Cumulative After-Tax Profit (\$)  & 230,943,777.24 & 230,943,777.24 \\
+    Federal Grant Profit Share ($25\%$, \$)         & 0.00           & 57,735,944.31 \\
+    \textbf{Net Private 20-Year Cumulative Profit (\$)} & \textbf{230,943,777.24} & \textbf{173,207,832.93} \\
+    \midrule
+    \rowcolor{profitgreen}\textbf{20-Year Cumulative Rate of Return (ROR)} & \textbf{511.81\%} & \textbf{1,258.73\%} \\
+    \rowcolor{profitgreen}\textbf{Annualized Rate of Return (20-Yr Avg.)}  & \textbf{25.59\%/yr} & \textbf{62.94\%/yr} \\
+    \bottomrule
+  \end{tabular}
+  \fignote{Minimum project hurdle rate is $10.0\%$ cumulative ROR over 20 years at $0\%$ interest on retained cash flows.}
+\end{table*}
+
+% ==========================================================================
+% 7. CONCLUSIONS AND RECOMMENDATIONS
+% ==========================================================================
+\section{Conclusions and Recommendations}
+
+The pilot-scale Louisiana microalgae biorefinery meets all production and fuel-quality objectives, generating over $10\ \mathrm{million\ gal/yr}$ of B10 fuel ($95.2\ \mathrm{wt}\%$ purified algal FAME prior to blending; $99.4\ \mathrm{wt}\%$ finished B10 fuel purity) while valorizing spent algal meal ($2.23\ \mathrm{million\ kg/yr}$) and crude glycerol ($414{,}287\ \mathrm{kg/yr}$) and recycling $1{,}055.77\ \mathrm{kg/h}$ of natural-gas combustion $\mathrm{CO_2}$ into the cultivation pond. Economically, annual revenues of $\$42.368\ \mathrm{million/yr}$ against $\$28.178\ \mathrm{million/yr}$ in total manufacturing and operating costs yield $\$230.944\ \mathrm{million}$ in 20-year after-tax profit. Accepting the $\$25\ \mathrm{million}$ federal public--private grant reduces net capital exposure from $\$37.748\ \mathrm{million}$ to $\$12.748\ \mathrm{million}$ and elevates annualized ROR from $25.59\%/\mathrm{yr}$ ($511.81\%$ total) to $62.94\%/\mathrm{yr}$ ($1{,}258.73\%$ total) even after the $25\%$ federal profit share. Accepting the federal grant to minimize upfront capital risk and proceeding toward pilot-plant development is therefore strongly recommended.
+
+Prior to detailed engineering and construction, five targeted investigations are recommended to reduce technical and economic risk:
+\begin{enumerate}
+  \item \textbf{Contamination Prevention and Biocide Validation:} Open raceway ponds face severe biological contamination risks, and unvalidated abscisic acid reserves account for $\$3.34\ \mathrm{million}$ ($89.4\%$) of initial chemical costs without protecting against competing wild algae. Experimental validation of lower-cost selective biocides, pond enclosures, and FlowCam early-warning protocols is essential.
+  \item \textbf{Multi-Component Lipid and Kinetic Modeling:} Replace the single-triglyceride (\texttt{RSTOIC} tripalmitolein) approximation with experimental \textit{C.~vulgaris} fatty-acid profiles and reversible alkaline transesterification/saponification kinetics, including NaOH neutralization and FAME water-washing to meet ASTM~D6751 biodiesel specifications.
+  \item \textbf{Dewatering and Storage Scale Optimization:} Replace the $61$ parallel $105\ \mathrm{gpm}$ WHPX513 centrifuges ($\$2.44\ \mathrm{million}$) with fewer industrial-scale decanters, evaluate pressurized liquid $\mathrm{CO_2}$ storage to shrink the $323\ \mathrm{m^3}$ gas tank, and scale up sub-cubic-meter chemical day-tanks to practical delivery-truck capacities.
+  \item \textbf{Utility and Water-Source Trade-Off Studies:} Benchmark industrial freshwater against pretreated or desalinated Gulf seawater, evaluate scrubbed power-plant flue gas for $\mathrm{CO_2}$ supply, and obtain formal vendor quotes for stainless-steel vessels and \texttt{DIST1} overhead condensation.
+  \item \textbf{High-Temperature Hexane Safety Engineering:} Enforce strict LEL gas detection, mechanical seal integrity, and physical separation around \texttt{DIST2} and \texttt{HEATX2} ($548.4\ \mathrm{K}$), where operating temperatures exceed the autoignition point of \textit{n}-hexane.
+\end{enumerate}
+
+% ==========================================================================
+% ACKNOWLEDGMENTS (PRESERVED FROM AUTHOR NOTE)
+% ==========================================================================
+\section*{Acknowledgments}
+
+This chemical engineering plant design report presents the steady-state material and energy balances, unit operation specifications, process control and safety evaluations, and techno-economic analysis of a pilot-scale microalgae cultivation and biodiesel biorefinery developed in CHME~480 in the Department of Chemical Engineering at Kettering University. Sincere gratitude is extended to Dr. Jonathan E. Wenzel, Associate Professor of Chemical Engineering at Kettering University, for his technical guidance throughout process synthesis and steady-state simulation in Aspen Plus V9. Special recognition is also given to Yeniffer Pardo-C\'ardenas, Israel Herrera-Orozco, \'Angel-Dar\'io Gonz\'alez-Delgado, and Viatcheslav Kafarov, whose environmental and process evaluation of microalgae biodiesel extraction systems established key cultivation and lipid-processing design parameters for this facility.
+
+% ==========================================================================
+% REFERENCES
+% ==========================================================================
+\section*{References}
+
+\begin{apareferences}
+Algae Biomass Organization. (2013, October 1). \textit{Algae biofuel can cut $\mathrm{CO_2}$ emissions by up to 68 percent compared to petroleum fuels finds new peer reviewed study}. \url{https://algaebiomass.org/algae-biofuel-can-cut-co2-emissions-by-more-than-50-compared-to-petroleum-fuels-finds-new-peer-reviewed-study/}
+
+Alibaba. (2020a). \textit{Aluminum sulfate flocculant bulk industrial pricing}. \url{https://www.alibaba.com/product-detail/Aluminum-sulfate-flocculant-price_60493532988.html}
+
+Alibaba. (2020b). \textit{CAS 67-56-1 $\mathrm{CH_4O}$ bulk industrial methanol 99\% pricing}. \url{https://www.alibaba.com/product-detail/CAS67-56-1-CH4O-bulk-industrial_62241365070.html}
+
+Alibaba. (2020c). \textit{Sodium hydroxide bulk industrial price per kilogram}. \url{https://www.alibaba.com/showroom/sodium-hydroxide-price-per-kg.html}
+
+Alternative Fuels Data Center. (2020). \textit{Renewable Fuel Standard}. U.S. Department of Energy, Office of Energy Efficiency and Renewable Energy. \url{https://afdc.energy.gov/laws/RFS.html}
+
+American Energy Independence. (2012). \textit{Algae and energy independence: Algae farms}. \url{http://www.americanenergyindependence.com/algaefarms.aspx}
+
+Carney, L. T., \& Lane, T. W. (2014). Parasites in algae mass culture. \textit{Frontiers in Microbiology}, \textit{5}, 278. \url{https://doi.org/10.3389/fmicb.2014.00278}
+
+Cayman Chemical. (2015). \textit{Safety data sheet: (+)-Abscisic acid (Item No. 10073)}. \url{https://www.caymanchem.com/msdss/10073m.pdf}
+
+Dolphin Centrifuge. (2020). \textit{Alfa Laval WHPX 513 self-cleaning disc stack centrifuge specifications}. \url{https://dolphincentrifuge.com/product/alfa-laval-whpx513-mopx213-mapx313/}
+
+Elyamany, K., Mohamed, A., Noke, A., \& Kl\"ock, G. (2018). \textit{Microalgae as an alternative source for biodiesel and biogas production — A mini review}. ResearchGate. \url{https://www.researchgate.net/publication/322316888}
+
+The Engineering ToolBox. (2020). \textit{Fluids — Latent heat of evaporation}. \url{https://www.engineeringtoolbox.com/fluids-evaporation-latent-heat-d_147.html}
+
+eXtension Farm Energy. (2019). \textit{Algae for biofuel production}. \url{https://farm-energy.extension.org/algae-for-biofuel-production}
+
+Fisher Scientific. (2014a). \textit{Safety data sheet: Aluminum sulfate hydrate (Cat. No. S25137A)}. \url{https://beta-static.fishersci.com/content/dam/fishersci/en_US/documents/programs/education/regulatory-documents/sds/chemicals/chemicals-a/S25137A.pdf}
+
+Fisher Scientific. (2014b). \textit{Safety data sheet: Sodium hydroxide (Cat. No. S25881)}. \url{https://beta-static.fishersci.com/content/dam/fishersci/en_US/documents/programs/education/regulatory-documents/sds/chemicals/chemicals-s/S25881.pdf}
+
+Fisher Scientific. (2015a). \textit{Safety data sheet: Hexanes (Cat. No. S25352A)}. \url{https://beta-static.fishersci.com/content/dam/fishersci/en_US/documents/programs/education/regulatory-documents/sds/chemicals/chemicals-h/S25352A.pdf}
+
+Fisher Scientific. (2015b). \textit{Safety data sheet: Methyl alcohol (Cat. No. S25426A)}. \url{https://beta-static.fishersci.com/content/dam/fishersci/en_US/documents/programs/education/regulatory-documents/sds/chemicals/chemicals-m/S25426A.pdf}
+
+Lab Alley. (2020). \textit{Hexane, ACS reagent grade 99.9\%, 55-gallon metal drum (CAS 110-54-3)}. \url{https://www.laballey.com/products/buy-hexane-for-research-and-chemistry-labs-acs-99-9-55-gallon-metal-drum}
+
+Laurens, L. M. L. (2017). \textit{State of technology review — Algae bioenergy} (IEA Bioenergy Task 39). IEA Bioenergy. \url{https://www.ieabioenergy.com/wp-content/uploads/2017/02/IEA-Bioenergy-Algae-report-update-Final-template-20170131.pdf}
+
+Luckow, P., Stanton, E. A., Fields, S., Biewald, B., Jackson, S., Fisher, J., \& Wilson, R. (2015). \textit{2015 carbon dioxide price forecast}. Synapse Energy Economics. \url{https://www.synapse-energy.com/sites/default/files/2015%20Carbon%20Dioxide%20Price%20Report.pdf}
+
+Mercuria Energy Group. (2015). \textit{Safety data sheet: Crude oil / petroleum}. \url{https://www.mercuria.com/sites/default/files/EN_SDS_Crude_SDS%20SGS%20GHS%20%28Reach%20ANNEXII%29_2015211_MERCURIA-37__0.pdf}
+
+National Biodiesel Board. (2015). \textit{Sample material safety data sheet: Biodiesel (B100)}. \url{https://www.biodiesel.org/docs/default-source/fact-sheets/sample-material-safety-data-sheet.pdf}
+
+National Center for Biotechnology Information. (2020). \textit{PubChem compound summary for CID 9543721, Tripalmitolein}. \url{https://pubchem.ncbi.nlm.nih.gov/compound/Tripalmitolein}
+
+Pardo-C\'ardenas, Y., Herrera-Orozco, I., Gonz\'alez-Delgado, \'A. D., \& Kafarov, V. (2013). Environmental assessment of microalgae biodiesel production in Colombia: Comparison of three oil extraction systems. \textit{CT\&F - Ciencia, Tecnolog\'ia y Futuro}, \textit{5}(2), 85--100.
+
+Pattarkine, V. (2010). \textit{Algae to biofuel: Opportunities and challenges} [Conference presentation]. Vermont Bioenergy Initiative. \url{http://vermontbioenergy.com/wp-content/uploads/2010/03/pattarkine-presentation.pdf}
+
+Peters, M. S., Timmerhaus, K. D., \& West, R. E. (2003). \textit{Plant design and economics for chemical engineers} (5th ed.; Equipment costs supplement). McGraw-Hill. \url{http://www.mhhe.com/engcs/chemical/peters/data/}
+
+Quinn, R. (2020, March 18). \textit{Fertilizer prices remain mixed}. DTN Progressive Farmer. \url{https://www.dtnpf.com/agriculture/web/ag/crops/article/2020/03/18/fertilizer-prices-remain-mixed-5}
+
+Sigma-Aldrich. (2020). \textit{Abscisic acid product catalog}. \url{https://www.sigmaaldrich.com/catalog/search?term=Abscisic+acid}
+
+Sorokin, C., \& Krauss, R. W. (1959). Maximum growth rates of \textit{Chlorella} in steady-state and in synchronized cultures. \textit{Proceedings of the National Academy of Sciences}, \textit{45}(12), 1740--1744. \url{https://doi.org/10.1073/pnas.45.12.1740}
+
+Towler, G. P., \& Sinnott, R. K. (2013). \textit{Chemical engineering design: Principles, practice and economics of plant and process design} (2nd ed.). Butterworth-Heinemann. \url{https://doi.org/10.1016/C2009-0-64116-2}
+
+Trejo-Z\'arraga, F., Hern\'andez-Loyo, F. de J., Chavarr\'ia-Hern\'andez, J. C., \& Sotelo-Boy\'as, R. (2018). Kinetics of transesterification processes for biodiesel production. In K. Biernat (Ed.), \textit{Biofuels — State of development} (pp. 149--179). IntechOpen. \url{https://doi.org/10.5772/intechopen.75927}
+
+U.S. Energy Information Administration. (2020). \textit{Gulf Coast (PADD 3) gasoline and diesel retail prices}. \url{https://www.eia.gov/dnav/pet/pet_pri_gnd_dcus_r30_w.htm}
+
+U.S. Environmental Protection Agency. (2020). \textit{Current Louisiana SIP-approved regulations}. \url{https://www.epa.gov/sips-la/current-louisiana-sip-approved-regulations}
+
+Yang, F., Hanna, M. A., \& Sun, R. (2012). Value-added uses for crude glycerol — A byproduct of biodiesel production. \textit{Biotechnology for Biofuels}, \textit{5}(1), 13. \url{https://doi.org/10.1186/1754-6834-5-13}
+
+Yokogawa Fluid Imaging Technologies. (2020). \textit{Microalgae research and industrial cultivation: FlowCam}. \url{https://www.fluidimaging.com/applications/microalgae-research-and-industrial-cultivation}
+\end{apareferences}
+
+% ==========================================================================
+% APPENDICES
+% ==========================================================================
+\appendix
+\renewcommand{\thetable}{\Alph{section}\arabic{table}}
+\renewcommand{\theequation}{\Alph{section}\arabic{equation}}
+
+% ==========================================================================
+% APPENDIX A: PROCESS MODELING AND ECONOMIC ASSUMPTIONS
+% ==========================================================================
+\section{Process Modeling and Economic Assumptions}\label{app:assumptions}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+
+The upstream cultivation balances, Aspen Plus V9 simulations, and discounted/undiscounted profitability analyses rely on the following engineering assumptions:
+\begin{itemize}
+  \item \textbf{Algal Growth and Harvesting Kinetics:} \textit{Chlorella vulgaris} sustains a steady-state doubling time of $t_d = 3.0\ \mathrm{h}$ across operating hours, harvested slurry contains a $5{:}1$ wet-to-dry mass ratio ($\sim 80$--$83\ \mathrm{wt}\%$ water) at a pond biomass suspension density of $0.25\ \mathrm{kg/m^3}$, and a $2.0\ \mathrm{h}$ quiescent settling cycle with $\mathrm{Al_2(SO_4)_3}$ flocculant removes $90\ \mathrm{vol}\%$ of free water.
+  \item \textbf{Biochemical Surrogates:} Dry algal composition is represented completely by its dominant class compounds (palmitic acid, tripalmitolein, \textsc{l}-lysine, and cellulose; Table~\ref{tab:algae_comp}), and all nitrogenous cultivation nutrients are modeled stoichiometrically as urea.
+  \item \textbf{Thermodynamics, Mixing, and Phase Separation:} The NRTL activity-coefficient model describes vapor--liquid and liquid--liquid behavior across all downstream units; process streams mix ideally under turbulent flow; interconnecting piping is well insulated (adiabatic); and glycerol separates completely from FAME at $30\,^\circ\mathrm{C}$ in \texttt{DECANT}.
+  \item \textbf{Stream Factor and Turnarounds:} Unsteady-state annual availability is modeled as steady-state operation for $90\%$ of the year ($7{,}884\ \mathrm{h/yr}$, except continuous $8{,}760\ \mathrm{h/yr}$ raceway agitation), with five annual startups approximated by $10$ extra days ($240\ \mathrm{h/yr}$) of fired-heating utilities and $0\%$ interest accrued on retained cash flows.
+\end{itemize}
+
+% ==========================================================================
+% APPENDIX B: SUPPORTING ENGINEERING AND ECONOMIC CALCULATIONS
+% ==========================================================================
+\section{Supporting Engineering and Economic Calculations}\label{app:calcs}
+\setcounter{table}{0}
+\setcounter{equation}{0}
+
+\subsection{Upstream Cultivation Scaling, Pond Sizing, and Centrifugation}
+
+Upstream feed rates and electrical demand were scaled linearly from the reference microalgae extraction benchmark of Pardo-C\'ardenas et al. (2013) ($\dot{m}_{\mathrm{ref}} = 3.09\ \mathrm{kg/h}$ dry algae) to the pilot design basis of $\dot{m}_{\mathrm{dry}} = 712.00\ \mathrm{kg/h}$ (scale factor $S = 712.00 / 3.09 = 230.42$), as summarized in Table~\ref{tab:pardo_basis}:
+\begin{equation}\label{eq:urea_scale}
+\begin{aligned}
+  \dot{m}_i &= \frac{\dot{m}_{\mathrm{dry}}}{\dot{m}_{\mathrm{ref}}}\,\dot{m}_{i,\mathrm{ref}}, \\
+  \dot{m}_{\mathrm{urea}} &= \frac{712.00}{3.09}\left(0.05\ \mathrm{kg/h}\right) = 11.52\ \mathrm{kg/h}\,.
+\end{aligned}
+\end{equation}
+
+\begin{table*}[tbp]
+  \centering
+  \caption{Literature Cultivation Scaling Basis vs. Pilot-Scale Upstream Design Rates}
+  \label{tab:pardo_basis}
+  \renewcommand{\arraystretch}{1.14}
+  \setlength{\tabcolsep}{8pt}
+  \footnotesize
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    \textbf{Cultivation Parameter} & \textbf{Reference Basis (Pardo-C\'ardenas et al., 2013)} & \textbf{Pilot Plant Scaled Rate} \\
+    \midrule
+    Dewatered Algae Output ($\mathrm{kg/h}$)         & 3.09  & 712.00 \\
+    Sparged $\mathrm{CO_2}$ Feed ($\mathrm{kg/h}$)   & 6.45  & 1,486.21 \\
+    Photosynthetically Fixed $\mathrm{CO_2}$ ($\mathrm{kg/h}$) & 1.83 & 421.67 \\
+    Urea Nutrient ($\mathrm{kg/h}$)                  & 0.05  & 11.52 \\
+    Make-Up Water ($\mathrm{kg/h}$)                  & 62.65 & 14,435.86 \\
+    Aluminum Sulfate Flocculant ($\mathrm{kg/h}$)    & 0.19  & 43.78 \\
+    Cultivation Electricity ($\mathrm{kW}$)          & 7.32  & 1,686.68 \\
+    Raceway Pond Volume ($\mathrm{m^3}$)             & 180.0 & 41,475.73 ($42{,}720$ design) \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Cross-checking raceway pond volume ($V_{\mathrm{pond}}$) from doubling time $t_d = 3.0\ \mathrm{h}$, wet-to-dry ratio $R_{w/d} = 5$, and suspension concentration $C_{\mathrm{susp}} = 0.25\ \mathrm{kg/m^3}$ yields $42{,}720\ \mathrm{m^3}$ (within $3.0\%$ of the scaled $41{,}476\ \mathrm{m^3}$ literature volume); fixing width $W = 20.0\ \mathrm{m}$ and depth $D = 0.50\ \mathrm{m}$ gives raceway length $L_{\mathrm{pond}}$ and combined two-basin settling volume $V_{\mathrm{set}}$ ($t_{\mathrm{set}} = 2.0\ \mathrm{h}$):
+{\small
+\begin{align}
+  V_{\mathrm{pond}} &= \frac{t_d\,\dot{m}_{\mathrm{dry}}\,R_{w/d}}{C_{\mathrm{susp}}}
+    = \frac{(3.0)(712)(5)}{0.25} = 42{,}720\ \mathrm{m^3}\,, \label{eq:v_pond} \\
+  L_{\mathrm{pond}} &= \frac{V_{\mathrm{pond}}}{W D}
+    = \frac{42{,}720}{(20.0)(0.50)} = 4{,}272.0\ \mathrm{m}\,, \label{eq:l_pond} \\
+  V_{\mathrm{set}}  &= \frac{2\,\dot{m}_{\mathrm{dry}}\,R_{w/d}\,t_{\mathrm{set}}}{C_{\mathrm{susp}}\,t_d}
+    = \frac{2(712)(5)(2.0)}{(0.25)(3.0)} = 18{,}986.67\ \mathrm{m^3}\,. \label{eq:v_set}
+\end{align}
+}%
+After $90\ \mathrm{vol}\%$ water removal in the settling ponds ($f_{\mathrm{rem}} = 0.90$), volumetric slurry flow ($Q_{\mathrm{cent}}$) feeding the $105\ \mathrm{gpm}$ WHPX513 centrifuges determines unit count $N_{\mathrm{cent}}$ (including one spare/margin unit above $59.7$) and capital cost:
+{\small
+\begin{align}
+  Q_{\mathrm{cent}} &= (1 - f_{\mathrm{rem}})\frac{\dot{m}_{\mathrm{dry}} R_{w/d}}{C_{\mathrm{susp}}}
+    \cdot \frac{264.172}{60} = 6{,}269.68\ \mathrm{gpm}\,, \label{eq:q_cent} \\
+  N_{\mathrm{cent}} &= \frac{6{,}269.68}{105} = 59.71 \rightarrow 61\ \mathrm{units}\;
+  (C_{\mathrm{cent}} = \$2{,}440{,}000). \label{eq:n_cent}
+\end{align}
+}%
+Hydraulic and shaft power ($W_s$) for the make-up water pump ($Q_w = 14.436\ \mathrm{m^3/h}$, $h = 10.0\ \mathrm{m}$, $\eta_p = 0.80$) and tray-dryer latent vaporization duty ($Q_{\mathrm{dry}}$) follow
+{\small
+\begin{align}
+  W_s &= \frac{Q_w\,\rho_w\,g\,h}{3.6 \times 10^6\,\eta_p}
+    = \frac{(14.436)(997)(9.81)(10.0)}{3.6 \times 10^6(0.80)} \nonumber \\
+    &= 0.490\ \mathrm{kW}\ (0.66\ \mathrm{HP}), \label{eq:pump_power} \\
+  Q_{\mathrm{dry}} &= \frac{\dot{m}_{\mathrm{H_2O}}\Delta H_{\mathrm{vap,H_2O}} + \dot{m}_{\mathrm{hex}}\Delta H_{\mathrm{vap,hex}}}{3{,}600} \nonumber \\
+    &= \frac{1.932(2{,}256) + 14.250(365)}{3{,}600} = 2.66\ \mathrm{kW}\,. \label{eq:dryer_duty}
+\end{align}
+}%
+
+\subsection{Initial Inventory, Flue-Gas \texorpdfstring{$\mathrm{CO_2}$}{CO2} Credit, and Cost Equations}
+
+Initial wet inoculum holdup ($M_{\mathrm{algae,0}}$) and 1-week chemical reserve plus vessel holdup ($M_{i,0}$, illustrated for \textit{n}-hexane using the $20\ \mathrm{kg/h}$ \texttt{DIST1} make-up margin) are computed as
+{\small
+\begin{align}
+  M_{\mathrm{algae,0}} &= 3\,t_d\,\dot{m}_{\mathrm{dry}}\,R_{w/d} = 3(3.0)(712)(5) = 32{,}040\ \mathrm{kg}\,, \label{eq:init_algae} \\
+  M_{\mathrm{hex},0}   &= (20\ \mathrm{kg/h})(24\ \mathrm{h/d})(7\ \mathrm{d}) + 14{,}250 = 17{,}610\ \mathrm{kg}\,. \label{eq:init_hex}
+\end{align}
+}%
+From the natural-gas firing rate ($18.388\ \mathrm{Mcf/h}$, modeled as ideal-gas $\mathrm{CH_4}$ at STP where $1\ \mathrm{Mcf} = 1{,}032\ \mathrm{ft^3}$ thermal-equivalent volume and $V_m = 22.4\ \mathrm{L/mol}$), stoichiometric $\mathrm{CO_2}$ generation ($\dot{m}_{\mathrm{CO_2,flue}}$) and net purchased $\mathrm{CO_2}$ ($\dot{m}_{\mathrm{CO_2,buy}}$) are
+{\small
+\begin{align}
+  \dot{n}_{\mathrm{CH_4}} &= \frac{(18.388)(1{,}032)(28.3168)}{(22.4)(1{,}000)} = 23.99\ \mathrm{kmol/h}\,, \label{eq:ch4_mol} \\
+  \dot{m}_{\mathrm{CO_2,buy}} &= 1{,}486.21 - (23.99)(44.01) = 430.44\ \mathrm{kg/h}\,. \label{eq:co2_buy}
+\end{align}
+}%
+With $7{,}884\ \mathrm{h/yr}$ ($8{,}760 \times 0.90$) operating hours, representative utility, sewer, feedstock, equipment escalation, and labor equations matching Tables~\ref{tab:elec_util}--\ref{tab:mfg_costs} are
+{\small
+\begin{align}
+  C_{\mathrm{elec,EXTRACT}} &= (1.874)(\$0.0476)(7{,}884) = \$703.15/\mathrm{yr}\,, \label{eq:ex_elec} \\
+  C_{\mathrm{cw,HEATX2}}    &= (0.1814)(\$0.354)(7{,}884) = \$506.25/\mathrm{yr}\,, \label{eq:ex_cw} \\
+  C_{\mathrm{sew}}          &= (40.781)\!\left(\frac{\$9.55}{1{,}000}\right)\!(7{,}884) = \$3{,}070.52/\mathrm{yr}\,, \label{eq:ex_sew} \\
+  C_{\mathrm{hex}}          &= (14.25)(\$7.34)(7{,}884) = \$824{,}626.98/\mathrm{yr}\,, \label{eq:ex_hex} \\
+  C_{\mathrm{DRYER}}        &= \$64{,}856 \times 1.9213 \times 1.6514 = \$205{,}772.63\,, \label{eq:ex_equip} \\
+  C_{\mathrm{op+lab}}       &= (5 \times \$45 + 1 \times \$55)(7{,}884) = \$2{,}207{,}520/\mathrm{yr}\,. \label{eq:ex_labor}
+\end{align}
+}%
+
+\subsection{Declining-Basis MACRS Depreciation and Profitability Equations}
+
+Annual gross revenue ($R_{\mathrm{gross}}$), pre-tax net operating profit ($P_{\mathrm{net}}$), and combined tax/insurance liability ($T_{\mathrm{tot}}$) are evaluated as
+{\small
+\begin{align}
+  R_{\mathrm{gross}} &= (10{,}318{,}141)(\$4.00) + (2{,}233{,}499)(\$0.47) \nonumber \\
+                     &\quad + (913{,}346)(\$0.05) = \$42{,}367{,}975.83/\mathrm{yr}\,, \label{eq:rev} \\
+  P_{\mathrm{net}}   &= \$42{,}367{,}975.83 - \$28{,}177{,}843.04 \nonumber \\
+                     &= \$14{,}190{,}132.79/\mathrm{yr}\,, \label{eq:pnet} \\
+  T_{\mathrm{tot}}   &= 0.20\,P_{\mathrm{net}} + 0.025\,\mathrm{FCI} = \$3{,}558{,}763.92/\mathrm{yr}\,. \label{eq:tax}
+\end{align}
+}%
+In year $n$ ($n = 1,\dots,20$), the depreciation tax credit $D_n$ is computed by applying MACRS rate $r_n$ to the remaining undepreciated FCI balance, after-tax profit $P_{\mathrm{AT},n}$ caps net tax reduction at $T_{\mathrm{tot}}$, and cumulative undiscounted profit $\Pi_{20}$ determines the 20-year ROR (Table~\ref{tab:macrs_sched}):
+{\small
+\begin{align}
+  D_n &= r_n \!\left(\mathrm{FCI} - \sum_{k=1}^{n-1} D_k\right), \label{eq:macrs_step} \\
+  P_{\mathrm{AT},n} &= P_{\mathrm{net}} - \max\!\left(0,\; T_{\mathrm{tot}} - D_n\right), \label{eq:pat_step} \\
+  \mathrm{ROR}_{\mathrm{no\ grant}} &= \frac{\Pi_{20} - \mathrm{TCI}}{\mathrm{TCI}} = 511.81\%\,, \label{eq:ror_nogrant} \\
+  \mathrm{ROR}_{\mathrm{grant}} &= \frac{0.75\,\Pi_{20} - (\mathrm{TCI} - \$25\mathrm{M})}{\mathrm{TCI} - \$25\mathrm{M}} = 1{,}258.73\%\,. \label{eq:ror_defs}
+\end{align}
+}%
+
+\begin{table*}[tbp]
+  \centering
+  \caption{20-Year Declining-Basis MACRS Depreciation Schedule and Cumulative After-Tax Profit}
+  \label{tab:macrs_sched}
+  \renewcommand{\arraystretch}{1.12}
+  \setlength{\tabcolsep}{4.5pt}
+  \scriptsize
+  \begin{tabular}{@{}ccrrr@{\hspace{14pt}}ccrrr@{}}
+    \toprule
+    \textbf{Yr} & \textbf{Rate} & \textbf{Tax Credit (\$)} & \textbf{After-Tax (\$)} & \textbf{Cum. Profit (\$)} &
+    \textbf{Yr} & \textbf{Rate} & \textbf{Tax Credit (\$)} & \textbf{After-Tax (\$)} & \textbf{Cum. Profit (\$)} \\
+    \midrule
+    1  & 0.038 & 1,095,520.79 & 11,726,889.66 & 11,726,889.66  & 11 & 0.045 & 749,737.75 & 11,381,106.62 & 129,863,451.10 \\
+    2  & 0.072 & 1,996,846.11 & 12,628,214.98 & 24,355,104.65  & 12 & 0.045 & 715,999.55 & 11,347,368.42 & 141,210,819.51 \\
+    3  & 0.067 & 1,724,387.55 & 12,355,756.42 & 36,710,861.07  & 13 & 0.045 & 683,779.57 & 11,315,148.44 & 152,525,967.95 \\
+    4  & 0.062 & 1,488,789.89 & 12,120,158.76 & 48,831,019.83  & 14 & 0.045 & 653,009.49 & 11,284,378.36 & 163,810,346.31 \\
+    5  & 0.057 & 1,283,865.16 & 11,915,234.03 & 60,746,253.86  & 15 & 0.045 & 623,624.06 & 11,254,992.93 & 175,065,339.24 \\
+    6  & 0.053 & 1,125,724.51 & 11,757,093.38 & 72,503,347.24  & 16 & 0.045 & 595,560.98 & 11,226,929.85 & 186,292,269.09 \\
+    7  & 0.049 & 985,603.67   & 11,616,972.54 & 84,120,319.78  & 17 & 0.045 & 568,760.73 & 11,200,129.60 & 197,492,398.69 \\
+    8  & 0.045 & 860,794.06   & 11,492,162.93 & 95,612,482.71  & 18 & 0.045 & 543,166.50 & 11,174,535.37 & 208,666,934.06 \\
+    9  & 0.045 & 822,058.33   & 11,453,427.20 & 107,065,909.91 & 19 & 0.045 & 518,724.01 & 11,150,092.88 & 219,817,026.94 \\
+    10 & 0.045 & 785,065.70   & 11,416,434.57 & 118,482,344.48 & 20 & 0.045 & 495,381.43 & 11,126,750.30 & 230,943,777.24 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\end{document}
