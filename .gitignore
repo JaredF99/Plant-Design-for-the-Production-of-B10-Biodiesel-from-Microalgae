@@ -1,0 +1,11 @@
+# Ignore two-column report files
+*_2col.*
+
+# LaTeX auxiliary build files
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
